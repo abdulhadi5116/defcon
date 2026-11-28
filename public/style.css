@@ -39,4 +39,4 @@
 
 .unit-section:has(.city-identity) #map-hint{display:none}
 
-.carrier-scene{position:relative;margin:0 0 18px;overflow:hidden;background:#163543;aspect-ratio:8/5}.carrier-scene canvas{display:block;width:100%;height:100%;object-fit:cover}.carrier-scene figcaption{position:absolute;inset:auto 14px 12px;color:#edf4f5;pointer-events:none}.carrier-scene figcaption span{display:block;font-size:12px;letter-spacing:.04em}.carrier-scene figcaption small{display:block;margin-top:4px;color:#c1cfd6;font-size:10px}
+.carrier-scene{position:relative;margin:0 0 18px;overflow:hidden;background:#163543;aspect-ratio:8/5}.carrier-scene canvas{display:block;width:100%;height:100%;object-fit:cover}

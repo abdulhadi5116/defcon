@@ -12,3 +12,8 @@ test('hidden attackers and shots do not leak into inspector scene',()=>{
  const sim={units:[{id:2,team:1,type:'fighter',target:1},{id:3,team:1,type:'bomber',target:1,detected:true},{id:4,team:1,target:9,detected:true}],shots:[{id:10,targetId:1},{id:11,targetId:1,detected:true},{id:12,sourceId:1,targetMissile:true,detected:true}],blasts:[{id:20,combat:true,targetId:1},{id:21,combat:true,targetId:2}]};
  const state=carrierSceneState(sim,carrier,view);assert.deepEqual(state.attackers.map(a=>a.id),[3]);assert.deepEqual(state.shots.map(s=>s.id),[11]);assert.deepEqual(state.hits.map(h=>h.id),[20]);
 });
+test('background traffic includes nearby detected hostiles, never hidden or allied units',()=>{
+ const u={...carrier,x:0,y:0};const make=(id,extra={})=>({id,type:'battleship',team:1,x:3,y:0,detected:true,...extra});
+ const sim={allied:(a,b)=>a===b||a===2,units:[make(2),make(3,{detected:false}),make(4,{team:2}),make(5,{x:30}),make(6,{type:'submarine'}),make(7,{type:'fighter'}),make(8,{dead:true})]};
+ assert.deepEqual(carrierSceneState(sim,u,view).contacts.map(a=>a.id),[2,7]);
+});

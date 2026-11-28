@@ -3,6 +3,14 @@
   "mode": "built-in",
   "assets": [
     {
+      "file": "enemy-ship.png",
+      "prompt": "Use case: stylized-concept. Single modern gray naval destroyer isolated on truly transparent background, cinematic semi realistic painted game sprite. Full broadside three quarter profile, bow pointing left, low sea level camera, detailed hull, bridge radar mast, gun turrets. Wide horizontal silhouette, natural cool daylight. No water no wake no horizon no labels no symbols no UI no flags. Enemy warship background actor in naval third person scene."
+    },
+    {
+      "file": "enemy-plane.png",
+      "prompt": "Use case: stylized-concept. Single modern gray military fighter jet isolated on truly transparent background, cinematic semi-realistic painted game sprite. Full aircraft shown, flying nose to left with slightly banked wings, three quarter side view from below at sea level, wings missiles tail fins visible, realistic metallic gray detail, daylight shading. No sky no ocean no contrails no flags no text no UI symbols. Wide horizontal composition. For animated aircraft flyby over naval battle."
+    },
+    {
       "file": "carrier-chase.png",
       "prompt": "Use case: stylized-concept. Transparent-background game sprite of a modern aircraft carrier seen directly FROM BEHIND its stern, slightly elevated third-person chase camera looking forward along the flight deck toward the bow and horizon. Symmetrical centerline vertical, stern nearest camera at bottom, bow receding upward, starboard island offset naturally. Full ship visible, long narrow foreshortened silhouette, neutral gray steel, cinematic semi-realistic painting. Camera behind not in front, not side view, no three-quarter angle. No ocean no sky no wake no text no flag. Truly transparent background. Asset for a centered forward-facing unit in a third-person naval inspector."
     },
