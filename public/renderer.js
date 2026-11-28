@@ -203,14 +203,24 @@ export class Renderer {
  drawJakarta(sim){
   if(sim.mode!=='war')return;
   const color=this.daylight?'#125268':'#87d2df';
-  for(const p of this.copies(106.8456,-6.2088,160)){
+  const site={name:'Gedung DPR',x:106.8456,y:-6.2088,pop:1.5,initial:1.5};
+  if(this.selectedCity===site.name){
+   const district=cityDistrict(site,[]),radius=district.radius*this.scale;
+   this.ctx.save();
+   if(this.clipCityLand())for(const p of this.copies(site.x,site.y,radius)){
+    this.cityGlow(site,p,'#74f1a3',radius,.45,district,'outskirts');
+    this.cityGlow(site,p,'#74f1a3',radius,.45,district,'core');
+   }
+   this.ctx.restore();
+  }
+  for(const p of this.copies(site.x,site.y,160)){
    const c=this.ctx;
    c.save();c.translate(p.x,p.y);c.rotate(Math.PI/4);
    c.fillStyle=color;c.fillRect(-2.5,-2.5,5,5);c.restore();
    c.save();c.font='bold 10px Consolas,monospace';
    c.strokeStyle=this.daylight?'#f7f5ed':'#080f14';c.lineWidth=3;
-   c.strokeText('JAKARTA, INDONESIA',p.x+9,p.y-8);
-   c.fillStyle=color;c.fillText('JAKARTA, INDONESIA',p.x+9,p.y-8);c.restore();
+   c.strokeText('GEDUNG DPR',p.x+9,p.y-8);
+   c.fillStyle=color;c.fillText('GEDUNG DPR',p.x+9,p.y-8);c.restore();
   }
  }
  drawPopulationStatus(sim){
@@ -288,6 +298,6 @@ export class Renderer {
  unitIcon(u,x,y,color,scale=1){const c=this.ctx,name=this.iconName(u),image=this.textures[name];if(!image?.complete||!image.naturalWidth)return;const key=name+color;let tint=this.tintCache.get(key);if(!tint){tint=document.createElement('canvas');tint.width=image.naturalWidth;tint.height=image.naturalHeight;const tc=tint.getContext('2d');tc.drawImage(image,0,0);tc.globalCompositeOperation='source-in';tc.fillStyle=color;tc.fillRect(0,0,tint.width,tint.height);this.tintCache.set(key,tint);}const bounds=this.iconBounds[name]||{cx:.5,cy:.5,width:1,height:1},size=this.iconSize(scale)/Math.max(bounds.width,bounds.height);c.save();c.translate(x,y);if(TYPES[u.type]?.domain==='air'||u.type==='nuke'||u.type==='sam')c.rotate(Math.PI/2-u.heading);c.drawImage(tint,-bounds.cx*size,-bounds.cy*size,size,size);c.restore();}
 
  pickMissile(sim,x,y){const selected=sim.units.find(u=>u.id===this.selected&&u.team===sim.playerTeam&&u.type==='fighter'&&!u.dead&&!u.landed);if(!selected)return null;return sim.missiles.find(m=>!m.dead&&sim.hostile(selected.team,m.team)&&this.projectileVisible(sim,m)&&this.copies(m.x,m.y).some(p=>Math.hypot(p.x-x,p.y-y)<=10))||null;}
- pickCity(sim,x,y){let best=null,minimum=Infinity;for(const city of this.mapCities(sim)){const radius=Math.max(10,cityMarkerSize(city.pop)/Math.sqrt(2)+3);for(const p of this.copies(city.x,city.y)){const d=Math.hypot(p.x-x,p.y-y);if(d<=radius&&d<minimum){best=city;minimum=d;}}}return best;}
+ pickCity(sim,x,y){if(sim.mode==='war'&&this.copies(106.8456,-6.2088).some(p=>Math.hypot(p.x-x,p.y-y)<=12))return {name:'Gedung DPR',x:106.8456,y:-6.2088,pop:1.5,initial:1.5,dead:false};let best=null,minimum=Infinity;for(const city of this.mapCities(sim)){const radius=Math.max(10,cityMarkerSize(city.pop)/Math.sqrt(2)+3);for(const p of this.copies(city.x,city.y)){const d=Math.hypot(p.x-x,p.y-y);if(d<=radius&&d<minimum){best=city;minimum=d;}}}return best;}
  pick(sim,x,y){this.layoutUnits(sim);if(sim.mode==='war'&&!sim.started)return null;let best=null,minimum=Infinity;for(const u of sim.units){if(u.dead||u.landed||!this.unitVisible(sim,u))continue;for(const p of this.unitCopies(u)){const box=this.unitBox(u),dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(Math.abs(dx)<=box.halfWidth&&Math.abs(dy)<=box.halfHeight&&d<minimum){best=u;minimum=d;}}}return best;}
 }
