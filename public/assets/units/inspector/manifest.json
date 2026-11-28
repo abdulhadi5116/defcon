@@ -3,8 +3,13 @@
   "mode": "built-in",
   "assets": [
     {
+      "file": "carrier-chase.png",
+      "prompt": "Use case: stylized-concept. Transparent-background game sprite of a modern aircraft carrier seen directly FROM BEHIND its stern, slightly elevated third-person chase camera looking forward along the flight deck toward the bow and horizon. Symmetrical centerline vertical, stern nearest camera at bottom, bow receding upward, starboard island offset naturally. Full ship visible, long narrow foreshortened silhouette, neutral gray steel, cinematic semi-realistic painting. Camera behind not in front, not side view, no three-quarter angle. No ocean no sky no wake no text no flag. Truly transparent background. Asset for a centered forward-facing unit in a third-person naval inspector."
+    },
+    {
       "file": "carrier.png",
-      "prompt": "Use case: stylized-concept. Game inspector illustration asset: one modern aircraft carrier isolated on truly transparent background. Entire ship visible centered, bow toward lower left, stern upper right, elevated three-quarter side view, realistic proportions gray steel hull detailed flight deck and island, no flags or readable markings. Semi-realistic cinematic painted illustration, neutral overcast directional lighting adaptable to tropical or Arctic backgrounds. No water, no wake, no sky, no shadow outside hull, no border, no text. Wide composition."
+      "prompt": "Use case: stylized-concept. Game inspector illustration asset: one modern aircraft carrier isolated on truly transparent background. Entire ship visible centered, bow toward lower left, stern upper right, elevated three-quarter side view, realistic proportions gray steel hull detailed flight deck and island, no flags or readable markings. Semi-realistic cinematic painted illustration, neutral overcast directional lighting adaptable to tropical or Arctic backgrounds. No water, no wake, no sky, no shadow outside hull, no border, no text. Wide composition.",
+      "usage": "Archived first camera study; not loaded at runtime"
     },
     {
       "file": "tropical.jpg",
@@ -15,5 +20,5 @@
       "prompt": "Use case: stylized-concept. Wide cinematic painted game background plate, Arctic open ocean viewed from elevated three quarter camera, horizon high in upper quarter, cold dark steel blue water foreground, distant ice floes only near edges, snowy cloud banks and overcast sky, atmospheric semi-realistic illustration. Empty navigable sea center and lower half for compositing aircraft carrier separately. No ships no aircraft no buildings no text no borders. Landscape 3:2."
     }
   ],
-  "notes": "Carrier prototype. Backgrounds are illustrative latitude presets, not live weather. Effects render in wall time."
+  "notes": "Third-person chase camera with centered forward-facing carrier. Latitude presets are illustrative, not real weather. Wall-time sea/cloud effects and visible combat events."
 }
