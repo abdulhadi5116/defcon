@@ -1,0 +1,19 @@
+{
+  "tool": "image_gen.imagegen",
+  "mode": "built-in",
+  "assets": [
+    {
+      "file": "carrier.png",
+      "prompt": "Use case: stylized-concept. Game inspector illustration asset: one modern aircraft carrier isolated on truly transparent background. Entire ship visible centered, bow toward lower left, stern upper right, elevated three-quarter side view, realistic proportions gray steel hull detailed flight deck and island, no flags or readable markings. Semi-realistic cinematic painted illustration, neutral overcast directional lighting adaptable to tropical or Arctic backgrounds. No water, no wake, no sky, no shadow outside hull, no border, no text. Wide composition."
+    },
+    {
+      "file": "tropical.jpg",
+      "prompt": "Use case: stylized-concept. Wide cinematic painted game background plate, tropical Pacific open ocean viewed from elevated three quarter camera, horizon high in upper quarter, turquoise navy water with subtle waves foreground, distant humid cloud banks, afternoon soft sun, atmospheric cinematic semi-realistic illustration. Empty sea center and lower half for compositing aircraft carrier separately. No ships no aircraft no buildings no text no borders. Landscape 3:2."
+    },
+    {
+      "file": "arctic.jpg",
+      "prompt": "Use case: stylized-concept. Wide cinematic painted game background plate, Arctic open ocean viewed from elevated three quarter camera, horizon high in upper quarter, cold dark steel blue water foreground, distant ice floes only near edges, snowy cloud banks and overcast sky, atmospheric semi-realistic illustration. Empty navigable sea center and lower half for compositing aircraft carrier separately. No ships no aircraft no buildings no text no borders. Landscape 3:2."
+    }
+  ],
+  "notes": "Carrier prototype. Backgrounds are illustrative latitude presets, not live weather. Effects render in wall time."
+}
