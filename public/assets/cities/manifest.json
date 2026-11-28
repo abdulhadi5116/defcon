@@ -11,7 +11,8 @@
     "newYork": "Create a single polished editorial illustration for a strategy game's city identity inspector, New York City, United States. Wide landscape 3:2 composition. Show ordinary diverse residents walking a neighborhood street with brownstones, a corner food vendor, yellow taxi, distant Manhattan skyline and an East River bridge. Warm humane afternoon light, detailed painterly documentary style, culturally grounded, recognizably New York. Peaceful living city, no weapons, no destruction, no flags, no text, no logos. Clear composition suitable for a 420px wide inspector image.",
     "lab": "Wide 3:2 humane editorial illustration of {cityWithCountry}. A culturally grounded everyday street or public waterfront with recognizable local architecture, a few ordinary residents and the city's distinctive landscape, warm natural daylight, detailed painterly documentary style. Peaceful living city portrait for a strategy game inspector. No text, flags, logos, weapons, fire or destruction.",
     "hongKong": "Wide 3:2 humane editorial illustration of Hong Kong. Recognizable Victoria Harbour, Star Ferry waterfront, dense high-rise architecture, a tram street or promenade with ordinary local residents and everyday market life. Warm natural daylight, detailed painterly documentary style, peaceful city identity portrait for a strategy game. No text, flags, logos, weapons, fire or destruction.",
-    "medellin": "Architecture-focused editorial painting of Medellín, Colombia, seen across the Aburrá Valley. Show characteristic red-brick hillside neighborhoods, green mountains, the elevated Metro and Metrocable infrastructure, and the distinctive patterned facade of the Palacio de la Cultura. Peaceful warm afternoon light, detailed painterly city illustration, wide 3:2 landscape. Empty architectural scene with no people, no statues or sculptures, no billboards, no logos and no text."
+    "medellin": "Architecture-focused editorial painting of Medellín, Colombia, seen across the Aburrá Valley. Show characteristic red-brick hillside neighborhoods, green mountains, the elevated Metro and Metrocable infrastructure, and the distinctive patterned facade of the Palacio de la Cultura. Peaceful warm afternoon light, detailed painterly city illustration, wide 3:2 landscape. Empty architectural scene with no people, no statues or sculptures, no billboards, no logos and no text.",
+    "dprSatire": "Editorial political satire of Indonesia's DPR complex, peaceful adult demonstrators outside with blank placards, and fictional anonymous adult legislators laughing and raising glasses inside an imagined luxurious reception. Recognizable green curved roof, painterly wide 3:2 composition, no real identifiable politicians, violence, weapons, party logos or readable text."
   },
   "assets": [
     {
@@ -2797,6 +2798,15 @@
         "city": "Hong Kong",
         "x": 114.183064,
         "y": 22.306927
+      }
+    },
+    {
+      "city": "Gedung DPR",
+      "country": "Indonesia",
+      "file": "gedung-dpr-satire.jpg",
+      "prompt_template": "dprSatire",
+      "parameters": {
+        "city": "Jakarta"
       }
     }
   ]

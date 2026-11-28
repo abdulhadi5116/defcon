@@ -88,10 +88,14 @@ function renderInspector(){
   city=sim.cities.find(city=>city.name==='Jakarta')||{name:'Jakarta',x:106.8456,y:-6.2088};
  }
  if(city){
+  const parliament=renderer.selectedCity==='Gedung DPR';
+  const profileName=parliament?'Gedung DPR':city.name;
+  const profileImage=parliament?'./assets/cities/gedung-dpr-satire.jpg':cityAsset(city);
+  const description=parliament?'Fictional political satire · AI illustration':'AI-generated cultural illustration';
   $('unit-count').textContent='CITY';
   document.querySelector('#panel-info .panel-heading h2').textContent='City inspector';
-  if($('inspector').querySelector('.city-identity')?.dataset.city!==city.name){
-   renderHTML($('inspector'),`<article class="city-identity" data-city="${esc(city.name)}"><img loading="lazy" decoding="async" src="${esc(cityAsset(city))}" alt="Illustration of everyday life and local architecture in ${esc(city.name)}" width="768" height="512"><div><h3>${esc(city.name)}</h3><p>${esc(cityCountry(city))}</p><small>AI-generated cultural illustration</small><strong id="city-survivors"></strong><span>Simulated population remaining / before impact</span></div></article>`);
+  if($('inspector').querySelector('.city-identity')?.dataset.city!==profileName){
+   renderHTML($('inspector'),`<article class="city-identity" data-city="${esc(profileName)}"><img loading="lazy" decoding="async" src="${esc(profileImage)}" alt="${parliament?'Fictional legislators celebrating inside while peaceful demonstrators gather outside the DPR building':'Illustration of everyday life in '+esc(city.name)}" width="768" height="512"><div><h3>${esc(profileName)}</h3><p>${parliament?'Jakarta, Indonesia':esc(cityCountry(city))}</p><small>${description}</small><strong id="city-survivors"></strong><span>Simulated population remaining / before impact</span></div></article>`);
    inspectorSignature='city/'+city.name;
   }
   const counter=$('city-survivors'),hasPopulation=Number.isFinite(city.pop);
