@@ -1,0 +1,2803 @@
+{
+  "generator": "image_gen.imagegen",
+  "mode": "built-in",
+  "use_case": "stylized-concept",
+  "format": "JPEG",
+  "max_web_dimension": 640,
+  "country_source": "Natural Earth populated places",
+  "prompt_templates": {
+    "main": "Create one wide 3:2 editorial painting of {city} (longitude {x}, latitude {y}) for a civilian city identity card. Show this actual city's recognizable architecture and local public life, a few ordinary residents, a culturally appropriate street or waterfront scene, and its characteristic landscape. Detailed humane painterly documentary illustration with warm natural light. Distinctive identity of this city and its country, peaceful everyday life, no generic reused skyline. No text, flags, logos, weapons, ruins, fire or destruction.",
+    "early": "One culturally grounded editorial illustration for {city}, city at longitude {x}, latitude {y}, for a strategy game's civilian city inspector. Depict the correct city's recognizable local architecture, public place, daily life and a few ordinary residents, rooted in its actual country and culture. Peaceful humane scene, warm natural light, detailed painterly documentary illustration. Wide landscape composition 3:2. No weapons, destruction, text, labels, flags or logos. An illustration, not an archival photograph. Each city must have its own distinctive scene.",
+    "newYork": "Create a single polished editorial illustration for a strategy game's city identity inspector, New York City, United States. Wide landscape 3:2 composition. Show ordinary diverse residents walking a neighborhood street with brownstones, a corner food vendor, yellow taxi, distant Manhattan skyline and an East River bridge. Warm humane afternoon light, detailed painterly documentary style, culturally grounded, recognizably New York. Peaceful living city, no weapons, no destruction, no flags, no text, no logos. Clear composition suitable for a 420px wide inspector image.",
+    "lab": "Wide 3:2 humane editorial illustration of {cityWithCountry}. A culturally grounded everyday street or public waterfront with recognizable local architecture, a few ordinary residents and the city's distinctive landscape, warm natural daylight, detailed painterly documentary style. Peaceful living city portrait for a strategy game inspector. No text, flags, logos, weapons, fire or destruction.",
+    "hongKong": "Wide 3:2 humane editorial illustration of Hong Kong. Recognizable Victoria Harbour, Star Ferry waterfront, dense high-rise architecture, a tram street or promenade with ordinary local residents and everyday market life. Warm natural daylight, detailed painterly documentary style, peaceful city identity portrait for a strategy game. No text, flags, logos, weapons, fire or destruction.",
+    "medellin": "Architecture-focused editorial painting of Medellín, Colombia, seen across the Aburrá Valley. Show characteristic red-brick hillside neighborhoods, green mountains, the elevated Metro and Metrocable infrastructure, and the distinctive patterned facade of the Palacio de la Cultura. Peaceful warm afternoon light, detailed painterly city illustration, wide 3:2 landscape. Empty architectural scene with no people, no statues or sculptures, no billboards, no logos and no text."
+  },
+  "assets": [
+    {
+      "city": "New York",
+      "country": "United States of America",
+      "file": "new-york.jpg",
+      "prompt_template": "newYork",
+      "parameters": {
+        "city": "New York",
+        "x": -73.995718,
+        "y": 40.721562
+      }
+    },
+    {
+      "city": "Los Angeles",
+      "country": "United States of America",
+      "file": "los-angeles.jpg",
+      "prompt_template": "early",
+      "parameters": {
+        "city": "Los Angeles",
+        "x": -118.231986,
+        "y": 34.049219
+      }
+    },
+    {
+      "city": "Chicago",
+      "country": "United States of America",
+      "file": "chicago.jpg",
+      "prompt_template": "early",
+      "parameters": {
+        "city": "Chicago",
+        "x": -87.635237,
+        "y": 41.847961
+      }
+    },
+    {
+      "city": "Philadelphia",
+      "country": "United States of America",
+      "file": "philadelphia.jpg",
+      "prompt_template": "early",
+      "parameters": {
+        "city": "Philadelphia",
+        "x": -75.179841,
+        "y": 39.945942
+      }
+    },
+    {
+      "city": "Toronto",
+      "country": "Canada",
+      "file": "toronto.jpg",
+      "prompt_template": "early",
+      "parameters": {
+        "city": "Toronto",
+        "x": -79.389459,
+        "y": 43.664645
+      }
+    },
+    {
+      "city": "Dallas",
+      "country": "United States of America",
+      "file": "dallas.jpg",
+      "prompt_template": "early",
+      "parameters": {
+        "city": "Dallas",
+        "x": -96.794687,
+        "y": 32.771958
+      }
+    },
+    {
+      "city": "Atlanta",
+      "country": "United States of America",
+      "file": "atlanta.jpg",
+      "prompt_template": "early",
+      "parameters": {
+        "city": "Atlanta",
+        "x": -84.367642,
+        "y": 33.739457
+      }
+    },
+    {
+      "city": "Boston",
+      "country": "United States of America",
+      "file": "boston.jpg",
+      "prompt_template": "early",
+      "parameters": {
+        "city": "Boston",
+        "x": -71.07196,
+        "y": 42.331906
+      }
+    },
+    {
+      "city": "Houston",
+      "country": "United States of America",
+      "file": "houston.jpg",
+      "prompt_template": "early",
+      "parameters": {
+        "city": "Houston",
+        "x": -95.348436,
+        "y": 29.741273
+      }
+    },
+    {
+      "city": "Washington,  D.C.",
+      "country": "United States of America",
+      "file": "washington-d-c.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Washington,  D.C.",
+        "x": -77.011364,
+        "y": 38.901495
+      }
+    },
+    {
+      "city": "Detroit",
+      "country": "United States of America",
+      "file": "detroit.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Detroit",
+        "x": -83.051334,
+        "y": 42.333558
+      }
+    },
+    {
+      "city": "Montréal",
+      "country": "Canada",
+      "file": "montreal.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Montréal",
+        "x": -73.585243,
+        "y": 45.501945
+      }
+    },
+    {
+      "city": "Phoenix",
+      "country": "United States of America",
+      "file": "phoenix.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Phoenix",
+        "x": -112.067365,
+        "y": 33.448322
+      }
+    },
+    {
+      "city": "San Francisco",
+      "country": "United States of America",
+      "file": "san-francisco.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "San Francisco",
+        "x": -122.3996,
+        "y": 37.784263
+      }
+    },
+    {
+      "city": "Seattle",
+      "country": "United States of America",
+      "file": "seattle.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Seattle",
+        "x": -122.315322,
+        "y": 47.600423
+      }
+    },
+    {
+      "city": "San Diego",
+      "country": "United States of America",
+      "file": "san-diego.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "San Diego",
+        "x": -117.150881,
+        "y": 32.718914
+      }
+    },
+    {
+      "city": "Minneapolis",
+      "country": "United States of America",
+      "file": "minneapolis.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Minneapolis",
+        "x": -93.253732,
+        "y": 44.981925
+      }
+    },
+    {
+      "city": "Tampa",
+      "country": "United States of America",
+      "file": "tampa.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Tampa",
+        "x": -82.460567,
+        "y": 27.948934
+      }
+    },
+    {
+      "city": "Vancouver",
+      "country": "Canada",
+      "file": "vancouver.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Vancouver",
+        "x": -123.12359,
+        "y": 49.275362
+      }
+    },
+    {
+      "city": "Denver",
+      "country": "United States of America",
+      "file": "denver.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Denver",
+        "x": -104.985962,
+        "y": 39.741134
+      }
+    },
+    {
+      "city": "Baltimore",
+      "country": "United States of America",
+      "file": "baltimore.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Baltimore",
+        "x": -76.614582,
+        "y": 39.281516
+      }
+    },
+    {
+      "city": "St. Louis",
+      "country": "United States of America",
+      "file": "st-louis.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "St. Louis",
+        "x": -90.241926,
+        "y": 38.636964
+      }
+    },
+    {
+      "city": "Cleveland",
+      "country": "United States of America",
+      "file": "cleveland.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Cleveland",
+        "x": -81.696944,
+        "y": 41.471933
+      }
+    },
+    {
+      "city": "Portland",
+      "country": "United States of America",
+      "file": "portland.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Portland",
+        "x": -122.681936,
+        "y": 45.52197
+      }
+    },
+    {
+      "city": "Pittsburgh",
+      "country": "United States of America",
+      "file": "pittsburgh.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Pittsburgh",
+        "x": -80.001931,
+        "y": 40.431945
+      }
+    },
+    {
+      "city": "Mexico City",
+      "country": "Mexico",
+      "file": "mexico-city.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Mexico City",
+        "x": -99.132934,
+        "y": 19.444388
+      }
+    },
+    {
+      "city": "São Paulo",
+      "country": "Brazil",
+      "file": "sao-paulo.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "São Paulo",
+        "x": -46.626966,
+        "y": -23.556734
+      }
+    },
+    {
+      "city": "Buenos Aires",
+      "country": "Argentina",
+      "file": "buenos-aires.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Buenos Aires",
+        "x": -58.432513,
+        "y": -34.610715
+      }
+    },
+    {
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "file": "rio-de-janeiro.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Rio de Janeiro",
+        "x": -43.212117,
+        "y": -22.907308
+      }
+    },
+    {
+      "city": "Lima",
+      "country": "Peru",
+      "file": "lima.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Lima",
+        "x": -77.052008,
+        "y": -12.046067
+      }
+    },
+    {
+      "city": "Bogota",
+      "country": "Colombia",
+      "file": "bogota.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Bogota",
+        "x": -74.08529,
+        "y": 4.598369
+      }
+    },
+    {
+      "city": "Santiago",
+      "country": "Chile",
+      "file": "santiago.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Santiago",
+        "x": -70.650504,
+        "y": -33.440205
+      }
+    },
+    {
+      "city": "Belo Horizonte",
+      "country": "Brazil",
+      "file": "belo-horizonte.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Belo Horizonte",
+        "x": -43.91695,
+        "y": -19.91308
+      }
+    },
+    {
+      "city": "Guadalajara",
+      "country": "Mexico",
+      "file": "guadalajara.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Guadalajara",
+        "x": -103.33198,
+        "y": 20.671962
+      }
+    },
+    {
+      "city": "Porto Alegre",
+      "country": "Brazil",
+      "file": "porto-alegre.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Porto Alegre",
+        "x": -51.201958,
+        "y": -30.048069
+      }
+    },
+    {
+      "city": "Brasília",
+      "country": "Brazil",
+      "file": "brasilia.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Brasília",
+        "x": -47.917998,
+        "y": -15.781394
+      }
+    },
+    {
+      "city": "Monterrey",
+      "country": "Mexico",
+      "file": "monterrey.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Monterrey",
+        "x": -100.331931,
+        "y": 25.671941
+      }
+    },
+    {
+      "city": "Recife",
+      "country": "Brazil",
+      "file": "recife.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Recife",
+        "x": -34.908766,
+        "y": -8.060532
+      }
+    },
+    {
+      "city": "Fortaleza",
+      "country": "Brazil",
+      "file": "fortaleza.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Fortaleza",
+        "x": -38.581927,
+        "y": -3.748072
+      }
+    },
+    {
+      "city": "Salvador",
+      "country": "Brazil",
+      "file": "salvador.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Salvador",
+        "x": -38.481933,
+        "y": -12.968026
+      }
+    },
+    {
+      "city": "Medellín",
+      "country": "Colombia",
+      "file": "medellin.jpg",
+      "prompt_template": "medellin",
+      "parameters": {
+        "city": "Medellín",
+        "x": -75.576956,
+        "y": 6.276949
+      }
+    },
+    {
+      "city": "Curitiba",
+      "country": "Brazil",
+      "file": "curitiba.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Curitiba",
+        "x": -49.321944,
+        "y": -25.418067
+      }
+    },
+    {
+      "city": "Caracas",
+      "country": "Venezuela",
+      "file": "caracas.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Caracas",
+        "x": -66.918983,
+        "y": 10.502944
+      }
+    },
+    {
+      "city": "Campinas",
+      "country": "Brazil",
+      "file": "campinas.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Campinas",
+        "x": -47.055885,
+        "y": -22.907898
+      }
+    },
+    {
+      "city": "Guayaquil",
+      "country": "Ecuador",
+      "file": "guayaquil.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Guayaquil",
+        "x": -79.921988,
+        "y": -2.218088
+      }
+    },
+    {
+      "city": "Cali",
+      "country": "Colombia",
+      "file": "cali.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Cali",
+        "x": -76.501912,
+        "y": 3.401905
+      }
+    },
+    {
+      "city": "Puebla",
+      "country": "Mexico",
+      "file": "puebla.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Puebla",
+        "x": -98.203737,
+        "y": 19.032594
+      }
+    },
+    {
+      "city": "Belém",
+      "country": "Brazil",
+      "file": "belem.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Belém",
+        "x": -48.481969,
+        "y": -1.448057
+      }
+    },
+    {
+      "city": "Santa Cruz",
+      "country": "Bolivia",
+      "file": "santa-cruz.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Santa Cruz",
+        "x": -63.227942,
+        "y": -17.751972
+      }
+    },
+    {
+      "city": "Maracaibo",
+      "country": "Venezuela",
+      "file": "maracaibo.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Maracaibo",
+        "x": -71.661924,
+        "y": 10.731923
+      }
+    },
+    {
+      "city": "Istanbul",
+      "country": "Turkey",
+      "file": "istanbul.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Istanbul",
+        "x": 28.974277,
+        "y": 41.017602
+      }
+    },
+    {
+      "city": "Paris",
+      "country": "France",
+      "file": "paris.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Paris",
+        "x": 2.352992,
+        "y": 48.858092
+      }
+    },
+    {
+      "city": "London",
+      "country": "United Kingdom",
+      "file": "london.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "London",
+        "x": -0.118668,
+        "y": 51.501941
+      }
+    },
+    {
+      "city": "Madrid",
+      "country": "Spain",
+      "file": "madrid.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Madrid",
+        "x": -3.685297,
+        "y": 40.401972
+      }
+    },
+    {
+      "city": "Barcelona",
+      "country": "Spain",
+      "file": "barcelona.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Barcelona",
+        "x": 2.181424,
+        "y": 41.385245
+      }
+    },
+    {
+      "city": "Berlin",
+      "country": "Germany",
+      "file": "berlin.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Berlin",
+        "x": 13.399603,
+        "y": 52.523764
+      }
+    },
+    {
+      "city": "Rome",
+      "country": "Italy",
+      "file": "rome.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Rome",
+        "x": 12.481313,
+        "y": 41.897902
+      }
+    },
+    {
+      "city": "Athens",
+      "country": "Greece",
+      "file": "athens.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Athens",
+        "x": 23.731375,
+        "y": 37.985272
+      }
+    },
+    {
+      "city": "Milan",
+      "country": "Italy",
+      "file": "milan.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Milan",
+        "x": 9.203063,
+        "y": 45.471921
+      }
+    },
+    {
+      "city": "Frankfurt",
+      "country": "Germany",
+      "file": "frankfurt.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Frankfurt",
+        "x": 8.675015,
+        "y": 50.099977
+      }
+    },
+    {
+      "city": "Lisbon",
+      "country": "Portugal",
+      "file": "lisbon.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Lisbon",
+        "x": -9.146812,
+        "y": 38.724669
+      }
+    },
+    {
+      "city": "Kyiv",
+      "country": "Ukraine",
+      "file": "kyiv.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Kyiv",
+        "x": 30.514682,
+        "y": 50.435313
+      }
+    },
+    {
+      "city": "Vienna",
+      "country": "Austria",
+      "file": "vienna.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Vienna",
+        "x": 16.364693,
+        "y": 48.201961
+      }
+    },
+    {
+      "city": "Birmingham",
+      "country": "United Kingdom",
+      "file": "birmingham.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Birmingham",
+        "x": -1.921943,
+        "y": 52.47692
+      }
+    },
+    {
+      "city": "Naples",
+      "country": "Italy",
+      "file": "naples.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Naples",
+        "x": 14.243066,
+        "y": 40.841971
+      }
+    },
+    {
+      "city": "Manchester",
+      "country": "United Kingdom",
+      "file": "manchester.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Manchester",
+        "x": -2.248685,
+        "y": 53.47532
+      }
+    },
+    {
+      "city": "Bucharest",
+      "country": "Romania",
+      "file": "bucharest.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Bucharest",
+        "x": 26.098001,
+        "y": 44.435318
+      }
+    },
+    {
+      "city": "Minsk",
+      "country": "Belarus",
+      "file": "minsk.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Minsk",
+        "x": 27.564681,
+        "y": 53.901923
+      }
+    },
+    {
+      "city": "Hamburg",
+      "country": "Germany",
+      "file": "hamburg.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Hamburg",
+        "x": 9.998053,
+        "y": 53.551971
+      }
+    },
+    {
+      "city": "Brussels",
+      "country": "Belgium",
+      "file": "brussels.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Brussels",
+        "x": 4.331371,
+        "y": 50.835263
+      }
+    },
+    {
+      "city": "Warsaw",
+      "country": "Poland",
+      "file": "warsaw.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Warsaw",
+        "x": 21.005347,
+        "y": 52.230872
+      }
+    },
+    {
+      "city": "Budapest",
+      "country": "Hungary",
+      "file": "budapest.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Budapest",
+        "x": 19.081375,
+        "y": 47.501952
+      }
+    },
+    {
+      "city": "Turin",
+      "country": "Italy",
+      "file": "turin.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Turin",
+        "x": 7.668015,
+        "y": 45.072333
+      }
+    },
+    {
+      "city": "Florence",
+      "country": "Italy",
+      "file": "florence.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Florence",
+        "x": 11.25,
+        "y": 43.780001
+      }
+    },
+    {
+      "city": "Bursa",
+      "country": "Turkey",
+      "file": "bursa.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Bursa",
+        "x": 29.068052,
+        "y": 40.201933
+      }
+    },
+    {
+      "city": "Moscow",
+      "country": "Russia",
+      "file": "moscow.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Moscow",
+        "x": 37.613577,
+        "y": 55.75411
+      }
+    },
+    {
+      "city": "St.  Petersburg",
+      "country": "Russia",
+      "file": "st-petersburg.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "St.  Petersburg",
+        "x": 30.314074,
+        "y": 59.94096
+      }
+    },
+    {
+      "city": "Novosibirsk",
+      "country": "Russia",
+      "file": "novosibirsk.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Novosibirsk",
+        "x": 82.958096,
+        "y": 55.031906
+      }
+    },
+    {
+      "city": "Yekaterinburg",
+      "country": "Russia",
+      "file": "yekaterinburg.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Yekaterinburg",
+        "x": 60.598014,
+        "y": 56.851976
+      }
+    },
+    {
+      "city": "Nizhny Novgorod",
+      "country": "Russia",
+      "file": "nizhny-novgorod.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Nizhny Novgorod",
+        "x": 43.998148,
+        "y": 56.334953
+      }
+    },
+    {
+      "city": "Samara",
+      "country": "Russia",
+      "file": "samara.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Samara",
+        "x": 50.149349,
+        "y": 53.196953
+      }
+    },
+    {
+      "city": "Omsk",
+      "country": "Russia",
+      "file": "omsk.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Omsk",
+        "x": 73.398008,
+        "y": 54.991934
+      }
+    },
+    {
+      "city": "Kazan",
+      "country": "Russia",
+      "file": "kazan.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Kazan",
+        "x": 49.124399,
+        "y": 55.751888
+      }
+    },
+    {
+      "city": "Tbilisi",
+      "country": "Georgia",
+      "file": "tbilisi.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Tbilisi",
+        "x": 44.78885,
+        "y": 41.726956
+      }
+    },
+    {
+      "city": "Chelyabinsk",
+      "country": "Russia",
+      "file": "chelyabinsk.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Chelyabinsk",
+        "x": 61.436722,
+        "y": 55.156937
+      }
+    },
+    {
+      "city": "Rostov",
+      "country": "Russia",
+      "file": "rostov.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Rostov",
+        "x": 39.71071,
+        "y": 47.236594
+      }
+    },
+    {
+      "city": "Ufa",
+      "country": "Russia",
+      "file": "ufa.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Ufa",
+        "x": 56.038085,
+        "y": 54.791921
+      }
+    },
+    {
+      "city": "Perm",
+      "country": "Russia",
+      "file": "perm.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Perm",
+        "x": 56.248047,
+        "y": 58.001906
+      }
+    },
+    {
+      "city": "Volgograd",
+      "country": "Russia",
+      "file": "volgograd.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Volgograd",
+        "x": 44.498015,
+        "y": 48.711956
+      }
+    },
+    {
+      "city": "Krasnoyarsk",
+      "country": "Russia",
+      "file": "krasnoyarsk.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Krasnoyarsk",
+        "x": 92.864055,
+        "y": 56.015929
+      }
+    },
+    {
+      "city": "Voronezh",
+      "country": "Russia",
+      "file": "voronezh.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Voronezh",
+        "x": 39.186843,
+        "y": 51.66539
+      }
+    },
+    {
+      "city": "Saratov",
+      "country": "Russia",
+      "file": "saratov.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Saratov",
+        "x": 46.02805,
+        "y": 51.581936
+      }
+    },
+    {
+      "city": "Krasnodar",
+      "country": "Russia",
+      "file": "krasnodar.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Krasnodar",
+        "x": 39.000038,
+        "y": 45.019977
+      }
+    },
+    {
+      "city": "Ulyanovsk",
+      "country": "Russia",
+      "file": "ulyanovsk.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Ulyanovsk",
+        "x": 48.410006,
+        "y": 54.329977
+      }
+    },
+    {
+      "city": "Yaroslavl",
+      "country": "Russia",
+      "file": "yaroslavl.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Yaroslavl",
+        "x": 39.87001,
+        "y": 57.619983
+      }
+    },
+    {
+      "city": "Barnaul",
+      "country": "Russia",
+      "file": "barnaul.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Barnaul",
+        "x": 83.745007,
+        "y": 53.354998
+      }
+    },
+    {
+      "city": "Irkutsk",
+      "country": "Russia",
+      "file": "irkutsk.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Irkutsk",
+        "x": 104.283869,
+        "y": 52.284604
+      }
+    },
+    {
+      "city": "Khabarovsk",
+      "country": "Russia",
+      "file": "khabarovsk.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Khabarovsk",
+        "x": 135.120011,
+        "y": 48.454987
+      }
+    },
+    {
+      "city": "Orenburg",
+      "country": "Russia",
+      "file": "orenburg.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Orenburg",
+        "x": 55.110011,
+        "y": 51.779978
+      }
+    },
+    {
+      "city": "Novokuznetsk",
+      "country": "Russia",
+      "file": "novokuznetsk.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Novokuznetsk",
+        "x": 87.114982,
+        "y": 53.750012
+      }
+    },
+    {
+      "city": "Cairo",
+      "country": "Egypt",
+      "file": "cairo.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Cairo",
+        "x": 31.248022,
+        "y": 30.051906
+      }
+    },
+    {
+      "city": "Lagos",
+      "country": "Nigeria",
+      "file": "lagos.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Lagos",
+        "x": 3.389585,
+        "y": 6.445208
+      }
+    },
+    {
+      "city": "Kinshasa",
+      "country": "Congo (Kinshasa)",
+      "file": "kinshasa.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Kinshasa",
+        "x": 15.313026,
+        "y": -4.327778
+      }
+    },
+    {
+      "city": "Luanda",
+      "country": "Angola",
+      "file": "luanda.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Luanda",
+        "x": 13.232481,
+        "y": -8.83634
+      }
+    },
+    {
+      "city": "Khartoum",
+      "country": "Sudan",
+      "file": "khartoum.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Khartoum",
+        "x": 32.532233,
+        "y": 15.590024
+      }
+    },
+    {
+      "city": "Alexandria",
+      "country": "Egypt",
+      "file": "alexandria.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Alexandria",
+        "x": 29.94805,
+        "y": 31.201965
+      }
+    },
+    {
+      "city": "Abidjan",
+      "country": "Ivory Coast",
+      "file": "abidjan.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Abidjan",
+        "x": -4.020207,
+        "y": 5.323126
+      }
+    },
+    {
+      "city": "Johannesburg",
+      "country": "South Africa",
+      "file": "johannesburg.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Johannesburg",
+        "x": 28.028064,
+        "y": -26.168099
+      }
+    },
+    {
+      "city": "Algiers",
+      "country": "Algeria",
+      "file": "algiers.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Algiers",
+        "x": 3.048607,
+        "y": 36.765011
+      }
+    },
+    {
+      "city": "Cape Town",
+      "country": "South Africa",
+      "file": "cape-town.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Cape Town",
+        "x": 18.433042,
+        "y": -33.918065
+      }
+    },
+    {
+      "city": "Casablanca",
+      "country": "Morocco",
+      "file": "casablanca.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Casablanca",
+        "x": -7.618313,
+        "y": 33.601922
+      }
+    },
+    {
+      "city": "Kano",
+      "country": "Nigeria",
+      "file": "kano.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Kano",
+        "x": 8.518092,
+        "y": 12.001923
+      }
+    },
+    {
+      "city": "Addis Ababa",
+      "country": "Ethiopia",
+      "file": "addis-ababa.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Addis Ababa",
+        "x": 38.698059,
+        "y": 9.035256
+      }
+    },
+    {
+      "city": "Nairobi",
+      "country": "Kenya",
+      "file": "nairobi.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Nairobi",
+        "x": 36.814711,
+        "y": -1.281401
+      }
+    },
+    {
+      "city": "Dar es Salaam",
+      "country": "Tanzania",
+      "file": "dar-es-salaam.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Dar es Salaam",
+        "x": 39.266396,
+        "y": -6.798067
+      }
+    },
+    {
+      "city": "Durban",
+      "country": "South Africa",
+      "file": "durban.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Durban",
+        "x": 31.010944,
+        "y": -29.860662
+      }
+    },
+    {
+      "city": "Ibadan",
+      "country": "Nigeria",
+      "file": "ibadan.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Ibadan",
+        "x": 3.928036,
+        "y": 7.381972
+      }
+    },
+    {
+      "city": "Tunis",
+      "country": "Tunisia",
+      "file": "tunis.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Tunis",
+        "x": 10.179678,
+        "y": 36.802778
+      }
+    },
+    {
+      "city": "Omdurman",
+      "country": "Sudan",
+      "file": "omdurman.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Omdurman",
+        "x": 32.480022,
+        "y": 15.616681
+      }
+    },
+    {
+      "city": "Tripoli",
+      "country": "Libya",
+      "file": "tripoli.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Tripoli",
+        "x": 13.180012,
+        "y": 32.8925
+      }
+    },
+    {
+      "city": "Accra",
+      "country": "Ghana",
+      "file": "accra.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Accra",
+        "x": -0.218662,
+        "y": 5.55198
+      }
+    },
+    {
+      "city": "Douala",
+      "country": "Cameroon",
+      "file": "douala.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Douala",
+        "x": 9.708045,
+        "y": 4.062356
+      }
+    },
+    {
+      "city": "Rabat",
+      "country": "Morocco",
+      "file": "rabat.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Rabat",
+        "x": -6.836408,
+        "y": 34.025307
+      }
+    },
+    {
+      "city": "Antananarivo",
+      "country": "Madagascar",
+      "file": "antananarivo.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Antananarivo",
+        "x": 47.514678,
+        "y": -18.914691
+      }
+    },
+    {
+      "city": "Yaoundé",
+      "country": "Cameroon",
+      "file": "yaounde.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Yaoundé",
+        "x": 11.514705,
+        "y": 3.868647
+      }
+    },
+    {
+      "city": "Mumbai",
+      "country": "India",
+      "file": "mumbai.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Mumbai",
+        "x": 72.875839,
+        "y": 19.068408
+      }
+    },
+    {
+      "city": "Delhi",
+      "country": "India",
+      "file": "delhi.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Delhi",
+        "x": 77.228058,
+        "y": 28.671939
+      }
+    },
+    {
+      "city": "Kolkata",
+      "country": "India",
+      "file": "kolkata.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Kolkata",
+        "x": 88.369126,
+        "y": 22.569579
+      }
+    },
+    {
+      "city": "Dhaka",
+      "country": "Bangladesh",
+      "file": "dhaka.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Dhaka",
+        "x": 90.406634,
+        "y": 23.725006
+      }
+    },
+    {
+      "city": "Karachi",
+      "country": "Pakistan",
+      "file": "karachi.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Karachi",
+        "x": 66.988063,
+        "y": 24.871938
+      }
+    },
+    {
+      "city": "Chennai",
+      "country": "India",
+      "file": "chennai.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Chennai",
+        "x": 80.278053,
+        "y": 13.091934
+      }
+    },
+    {
+      "city": "Bengaluru",
+      "country": "India",
+      "file": "bengaluru.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Bengaluru",
+        "x": 77.558064,
+        "y": 12.971941
+      }
+    },
+    {
+      "city": "Lahore",
+      "country": "Pakistan",
+      "file": "lahore.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Lahore",
+        "x": 74.348079,
+        "y": 31.561917
+      }
+    },
+    {
+      "city": "Hyderabad",
+      "country": "India",
+      "file": "hyderabad.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Hyderabad",
+        "x": 78.478008,
+        "y": 17.401929
+      }
+    },
+    {
+      "city": "Amaravati",
+      "country": "India",
+      "file": "amaravati.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Amaravati",
+        "x": 80.52432,
+        "y": 16.533658
+      }
+    },
+    {
+      "city": "Ahmedabad",
+      "country": "India",
+      "file": "ahmedabad.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Ahmedabad",
+        "x": 72.578058,
+        "y": 23.031999
+      }
+    },
+    {
+      "city": "Pune",
+      "country": "India",
+      "file": "pune.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Pune",
+        "x": 73.851892,
+        "y": 18.516394
+      }
+    },
+    {
+      "city": "Chattogram",
+      "country": "Bangladesh",
+      "file": "chattogram.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Chattogram",
+        "x": 91.798022,
+        "y": 22.331938
+      }
+    },
+    {
+      "city": "Surat",
+      "country": "India",
+      "file": "surat.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Surat",
+        "x": 72.838094,
+        "y": 21.20193
+      }
+    },
+    {
+      "city": "Kanpur",
+      "country": "India",
+      "file": "kanpur.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Kanpur",
+        "x": 80.31805,
+        "y": 26.461945
+      }
+    },
+    {
+      "city": "Jaipur",
+      "country": "India",
+      "file": "jaipur.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Jaipur",
+        "x": 75.808042,
+        "y": 26.923079
+      }
+    },
+    {
+      "city": "Lucknow",
+      "country": "India",
+      "file": "lucknow.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Lucknow",
+        "x": 80.913053,
+        "y": 26.856985
+      }
+    },
+    {
+      "city": "Nagpur",
+      "country": "India",
+      "file": "nagpur.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Nagpur",
+        "x": 79.088048,
+        "y": 21.171906
+      }
+    },
+    {
+      "city": "Patna",
+      "country": "India",
+      "file": "patna.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Patna",
+        "x": 85.128093,
+        "y": 25.626905
+      }
+    },
+    {
+      "city": "Indore",
+      "country": "India",
+      "file": "indore.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Indore",
+        "x": 75.863077,
+        "y": 22.717005
+      }
+    },
+    {
+      "city": "Vadodara",
+      "country": "India",
+      "file": "vadodara.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Vadodara",
+        "x": 73.178073,
+        "y": 22.311965
+      }
+    },
+    {
+      "city": "Bhopal",
+      "country": "India",
+      "file": "bhopal.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Bhopal",
+        "x": 77.408047,
+        "y": 23.251934
+      }
+    },
+    {
+      "city": "Coimbatore",
+      "country": "India",
+      "file": "coimbatore.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Coimbatore",
+        "x": 76.948075,
+        "y": 11.001906
+      }
+    },
+    {
+      "city": "Ludhiana",
+      "country": "India",
+      "file": "ludhiana.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Ludhiana",
+        "x": 75.870312,
+        "y": 30.929708
+      }
+    },
+    {
+      "city": "Agra",
+      "country": "India",
+      "file": "agra.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Agra",
+        "x": 78.013075,
+        "y": 27.172366
+      }
+    },
+    {
+      "city": "Tehran",
+      "country": "Iran",
+      "file": "tehran.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Tehran",
+        "x": 51.422398,
+        "y": 35.673889
+      }
+    },
+    {
+      "city": "Baghdad",
+      "country": "Iraq",
+      "file": "baghdad.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Baghdad",
+        "x": 44.391923,
+        "y": 33.340594
+      }
+    },
+    {
+      "city": "Riyadh",
+      "country": "Saudi Arabia",
+      "file": "riyadh.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Riyadh",
+        "x": 46.720487,
+        "y": 24.634497
+      }
+    },
+    {
+      "city": "Kabul",
+      "country": "Afghanistan",
+      "file": "kabul.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Kabul",
+        "x": 69.181314,
+        "y": 34.518636
+      }
+    },
+    {
+      "city": "Tel Aviv",
+      "country": "Israel",
+      "file": "tel-aviv.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Tel Aviv",
+        "x": 34.768066,
+        "y": 32.081937
+      }
+    },
+    {
+      "city": "Jeddah",
+      "country": "Saudi Arabia",
+      "file": "jeddah.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Jeddah",
+        "x": 39.217252,
+        "y": 21.518835
+      }
+    },
+    {
+      "city": "Aleppo",
+      "country": "Syria",
+      "file": "aleppo.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Aleppo",
+        "x": 37.168074,
+        "y": 36.231917
+      }
+    },
+    {
+      "city": "Mashhad",
+      "country": "Iran",
+      "file": "mashhad.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Mashhad",
+        "x": 59.568051,
+        "y": 36.271966
+      }
+    },
+    {
+      "city": "Damascus",
+      "country": "Syria",
+      "file": "damascus.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Damascus",
+        "x": 36.29805,
+        "y": 33.50198
+      }
+    },
+    {
+      "city": "Kuwait City",
+      "country": "Kuwait",
+      "file": "kuwait-city.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Kuwait City",
+        "x": 47.976355,
+        "y": 29.371664
+      }
+    },
+    {
+      "city": "Sanaa",
+      "country": "Yemen",
+      "file": "sanaa.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Sanaa",
+        "x": 44.204648,
+        "y": 15.356679
+      }
+    },
+    {
+      "city": "Beirut",
+      "country": "Lebanon",
+      "file": "beirut.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Beirut",
+        "x": 35.507762,
+        "y": 33.873921
+      }
+    },
+    {
+      "city": "Isfahan",
+      "country": "Iran",
+      "file": "isfahan.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Isfahan",
+        "x": 51.698092,
+        "y": 32.701951
+      }
+    },
+    {
+      "city": "Doha",
+      "country": "Qatar",
+      "file": "doha.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Doha",
+        "x": 51.532968,
+        "y": 25.286556
+      }
+    },
+    {
+      "city": "Tabriz",
+      "country": "Iran",
+      "file": "tabriz.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Tabriz",
+        "x": 46.2993,
+        "y": 38.088237
+      }
+    },
+    {
+      "city": "Makkah",
+      "country": "Saudi Arabia",
+      "file": "makkah.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Makkah",
+        "x": 39.818094,
+        "y": 21.431967
+      }
+    },
+    {
+      "city": "Dubai",
+      "country": "United Arab Emirates",
+      "file": "dubai.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Dubai",
+        "x": 55.286946,
+        "y": 25.214912
+      }
+    },
+    {
+      "city": "Mosul",
+      "country": "Iraq",
+      "file": "mosul.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Mosul",
+        "x": 43.143059,
+        "y": 36.346948
+      }
+    },
+    {
+      "city": "Shiraz",
+      "country": "Iran",
+      "file": "shiraz.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Shiraz",
+        "x": 52.568065,
+        "y": 29.631906
+      }
+    },
+    {
+      "city": "Amman",
+      "country": "Jordan",
+      "file": "amman.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Amman",
+        "x": 35.931354,
+        "y": 31.951971
+      }
+    },
+    {
+      "city": "Jerusalem",
+      "country": "Israel",
+      "file": "jerusalem.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Jerusalem",
+        "x": 35.206626,
+        "y": 31.778408
+      }
+    },
+    {
+      "city": "Medina",
+      "country": "Saudi Arabia",
+      "file": "medina.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Medina",
+        "x": 39.578057,
+        "y": 24.501935
+      }
+    },
+    {
+      "city": "Aden",
+      "country": "Yemen",
+      "file": "aden.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Aden",
+        "x": 45.00949,
+        "y": 12.779723
+      }
+    },
+    {
+      "city": "Ahvaz",
+      "country": "Iran",
+      "file": "ahvaz.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Ahvaz",
+        "x": 48.718067,
+        "y": 31.281934
+      }
+    },
+    {
+      "city": "Basra",
+      "country": "Iraq",
+      "file": "basra.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Basra",
+        "x": 47.811611,
+        "y": 30.51547
+      }
+    },
+    {
+      "city": "Tokyo",
+      "country": "Japan",
+      "file": "tokyo.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Tokyo",
+        "x": 139.749462,
+        "y": 35.686963
+      }
+    },
+    {
+      "city": "Shanghai",
+      "country": "China",
+      "file": "shanghai.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Shanghai",
+        "x": 121.434559,
+        "y": 31.218398
+      }
+    },
+    {
+      "city": "Ōsaka",
+      "country": "Japan",
+      "file": "osaka.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Ōsaka",
+        "x": 135.503754,
+        "y": 34.691095
+      }
+    },
+    {
+      "city": "Beijing",
+      "country": "China",
+      "file": "beijing.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Beijing",
+        "x": 116.394201,
+        "y": 39.90172
+      }
+    },
+    {
+      "city": "Seoul",
+      "country": "South Korea",
+      "file": "seoul.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Seoul",
+        "x": 126.997785,
+        "y": 37.568295
+      }
+    },
+    {
+      "city": "Guangzhou",
+      "country": "China",
+      "file": "guangzhou.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Guangzhou",
+        "x": 113.261785,
+        "y": 23.124723
+      }
+    },
+    {
+      "city": "Shenzhen",
+      "country": "China",
+      "file": "shenzhen.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Shenzhen",
+        "x": 114.061154,
+        "y": 22.548097
+      }
+    },
+    {
+      "city": "Wuhan",
+      "country": "China",
+      "file": "wuhan.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Wuhan",
+        "x": 114.268071,
+        "y": 30.581977
+      }
+    },
+    {
+      "city": "Tianjin",
+      "country": "China",
+      "file": "tianjin.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Tianjin",
+        "x": 117.196607,
+        "y": 39.082772
+      }
+    },
+    {
+      "city": "Taipei",
+      "country": "Taiwan",
+      "file": "taipei.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Taipei",
+        "x": 121.568333,
+        "y": 25.035833
+      }
+    },
+    {
+      "city": "Chongqing",
+      "country": "China",
+      "file": "chongqing.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Chongqing",
+        "x": 106.593036,
+        "y": 29.566923
+      }
+    },
+    {
+      "city": "Shenyeng",
+      "country": "China",
+      "file": "shenyeng.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Shenyeng",
+        "x": 123.448028,
+        "y": 41.806925
+      }
+    },
+    {
+      "city": "Dongguan",
+      "country": "China",
+      "file": "dongguan.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Dongguan",
+        "x": 113.750474,
+        "y": 23.021537
+      }
+    },
+    {
+      "city": "Chengdu",
+      "country": "China",
+      "file": "chengdu.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Chengdu",
+        "x": 104.068074,
+        "y": 30.671946
+      }
+    },
+    {
+      "city": "Xian",
+      "country": "China",
+      "file": "xian.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Xian",
+        "x": 108.89305,
+        "y": 34.276971
+      }
+    },
+    {
+      "city": "Nanjing",
+      "country": "China",
+      "file": "nanjing.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Nanjing",
+        "x": 118.778029,
+        "y": 32.051965
+      }
+    },
+    {
+      "city": "Guiyang",
+      "country": "China",
+      "file": "guiyang.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Guiyang",
+        "x": 106.718093,
+        "y": 26.581989
+      }
+    },
+    {
+      "city": "Harbin",
+      "country": "China",
+      "file": "harbin.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Harbin",
+        "x": 126.648039,
+        "y": 45.75193
+      }
+    },
+    {
+      "city": "Ürümqi",
+      "country": "China",
+      "file": "urumqi.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Ürümqi",
+        "x": 87.57306,
+        "y": 43.806958
+      }
+    },
+    {
+      "city": "Busan",
+      "country": "South Korea",
+      "file": "busan.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Busan",
+        "x": 129.008102,
+        "y": 35.096999
+      }
+    },
+    {
+      "city": "Pyongyang",
+      "country": "North Korea",
+      "file": "pyongyang.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Pyongyang",
+        "x": 125.752745,
+        "y": 39.021385
+      }
+    },
+    {
+      "city": "Nagoya",
+      "country": "Japan",
+      "file": "nagoya.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Nagoya",
+        "x": 136.913046,
+        "y": 35.156943
+      }
+    },
+    {
+      "city": "Changchun",
+      "country": "China",
+      "file": "changchun.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Changchun",
+        "x": 125.338042,
+        "y": 43.866954
+      }
+    },
+    {
+      "city": "Dalian",
+      "country": "China",
+      "file": "dalian.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Dalian",
+        "x": 121.627885,
+        "y": 38.924784
+      }
+    },
+    {
+      "city": "Zibo",
+      "country": "China",
+      "file": "zibo.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Zibo",
+        "x": 117.99646,
+        "y": 36.821365
+      }
+    },
+    {
+      "city": "Manila",
+      "country": "Philippines",
+      "file": "manila.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Manila",
+        "x": 120.980271,
+        "y": 14.606105
+      }
+    },
+    {
+      "city": "Jakarta",
+      "country": "Indonesia",
+      "file": "jakarta.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Jakarta",
+        "x": 106.827492,
+        "y": -6.172472
+      }
+    },
+    {
+      "city": "Bangkok",
+      "country": "Thailand",
+      "file": "bangkok.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Bangkok",
+        "x": 100.514699,
+        "y": 13.751945
+      }
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "country": "Vietnam",
+      "file": "ho-chi-minh-city.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Ho Chi Minh City",
+        "x": 106.702985,
+        "y": 10.762125
+      }
+    },
+    {
+      "city": "Singapore",
+      "country": "Singapore",
+      "file": "singapore.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Singapore",
+        "x": 103.853875,
+        "y": 1.294979
+      }
+    },
+    {
+      "city": "Hanoi",
+      "country": "Vietnam",
+      "file": "hanoi.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Hanoi",
+        "x": 105.848068,
+        "y": 21.035273
+      }
+    },
+    {
+      "city": "Yangon",
+      "country": "Myanmar",
+      "file": "yangon.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Yangon",
+        "x": 96.164732,
+        "y": 16.7853
+      }
+    },
+    {
+      "city": "Surabaya",
+      "country": "Indonesia",
+      "file": "surabaya.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Surabaya",
+        "x": 112.748887,
+        "y": -7.24729
+      }
+    },
+    {
+      "city": "George Town",
+      "country": "Malaysia",
+      "file": "george-town.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "George Town",
+        "x": 100.329368,
+        "y": 5.413613
+      }
+    },
+    {
+      "city": "Bandung",
+      "country": "Indonesia",
+      "file": "bandung.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Bandung",
+        "x": 107.568067,
+        "y": -6.948083
+      }
+    },
+    {
+      "city": "Medan",
+      "country": "Indonesia",
+      "file": "medan.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Medan",
+        "x": 98.648094,
+        "y": 3.58192
+      }
+    },
+    {
+      "city": "Haiphong",
+      "country": "Vietnam",
+      "file": "haiphong.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Haiphong",
+        "x": 106.678147,
+        "y": 20.831952
+      }
+    },
+    {
+      "city": "Palembang",
+      "country": "Indonesia",
+      "file": "palembang.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Palembang",
+        "x": 104.748084,
+        "y": -2.978093
+      }
+    },
+    {
+      "city": "Phnom Penh",
+      "country": "Cambodia",
+      "file": "phnom-penh.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Phnom Penh",
+        "x": 104.914689,
+        "y": 11.551976
+      }
+    },
+    {
+      "city": "Kuala Lumpur",
+      "country": "Malaysia",
+      "file": "kuala-lumpur.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Kuala Lumpur",
+        "x": 101.688699,
+        "y": 3.139797
+      }
+    },
+    {
+      "city": "Davao",
+      "country": "Philippines",
+      "file": "davao.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Davao",
+        "x": 125.62805,
+        "y": 7.111963
+      }
+    },
+    {
+      "city": "Semarang",
+      "country": "Indonesia",
+      "file": "semarang.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Semarang",
+        "x": 110.418074,
+        "y": -6.964672
+      }
+    },
+    {
+      "city": "Mandalay",
+      "country": "Myanmar",
+      "file": "mandalay.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Mandalay",
+        "x": 96.083083,
+        "y": 21.971934
+      }
+    },
+    {
+      "city": "Makassar",
+      "country": "Indonesia",
+      "file": "makassar.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Makassar",
+        "x": 119.430082,
+        "y": -5.138013
+      }
+    },
+    {
+      "city": "Da Nang",
+      "country": "Vietnam",
+      "file": "da-nang.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Da Nang",
+        "x": 108.249971,
+        "y": 16.060039
+      }
+    },
+    {
+      "city": "General Santos",
+      "country": "Philippines",
+      "file": "general-santos.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "General Santos",
+        "x": 125.174726,
+        "y": 6.110827
+      }
+    },
+    {
+      "city": "Naypyidaw",
+      "country": "Myanmar",
+      "file": "naypyidaw.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Naypyidaw",
+        "x": 96.116673,
+        "y": 19.768503
+      }
+    },
+    {
+      "city": "Bandar Lampung",
+      "country": "Indonesia",
+      "file": "bandar-lampung.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Bandar Lampung",
+        "x": 105.268052,
+        "y": -5.428073
+      }
+    },
+    {
+      "city": "Padang",
+      "country": "Indonesia",
+      "file": "padang.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Padang",
+        "x": 100.358068,
+        "y": -0.958061
+      }
+    },
+    {
+      "city": "Cebu",
+      "country": "Philippines",
+      "file": "cebu.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Cebu",
+        "x": 123.898129,
+        "y": 10.321922
+      }
+    },
+    {
+      "city": "Sydney",
+      "country": "Australia",
+      "file": "sydney.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Sydney",
+        "x": 151.212548,
+        "y": -33.871373
+      }
+    },
+    {
+      "city": "Melbourne",
+      "country": "Australia",
+      "file": "melbourne.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Melbourne",
+        "x": 144.97307,
+        "y": -37.818086
+      }
+    },
+    {
+      "city": "Brisbane",
+      "country": "Australia",
+      "file": "brisbane.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Brisbane",
+        "x": 153.033147,
+        "y": -27.453085
+      }
+    },
+    {
+      "city": "Perth",
+      "country": "Australia",
+      "file": "perth.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Perth",
+        "x": 115.838053,
+        "y": -31.953069
+      }
+    },
+    {
+      "city": "Auckland",
+      "country": "New Zealand",
+      "file": "auckland.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Auckland",
+        "x": 174.763027,
+        "y": -36.848055
+      }
+    },
+    {
+      "city": "Adelaide",
+      "country": "Australia",
+      "file": "adelaide.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Adelaide",
+        "x": 138.598059,
+        "y": -34.933042
+      }
+    },
+    {
+      "city": "Newcastle",
+      "country": "Australia",
+      "file": "newcastle.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Newcastle",
+        "x": 151.770249,
+        "y": -32.929508
+      }
+    },
+    {
+      "city": "Gold Coast",
+      "country": "Australia",
+      "file": "gold-coast.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Gold Coast",
+        "x": 153.448246,
+        "y": -28.081504
+      }
+    },
+    {
+      "city": "Wellington",
+      "country": "New Zealand",
+      "file": "wellington.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Wellington",
+        "x": 174.777201,
+        "y": -41.292068
+      }
+    },
+    {
+      "city": "Manukau",
+      "country": "New Zealand",
+      "file": "manukau.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Manukau",
+        "x": 174.884971,
+        "y": -36.99997
+      }
+    },
+    {
+      "city": "Christchurch",
+      "country": "New Zealand",
+      "file": "christchurch.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Christchurch",
+        "x": 172.630023,
+        "y": -43.535022
+      }
+    },
+    {
+      "city": "Canberra",
+      "country": "Australia",
+      "file": "canberra.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Canberra",
+        "x": 149.129026,
+        "y": -35.283029
+      }
+    },
+    {
+      "city": "Cairns",
+      "country": "Australia",
+      "file": "cairns.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Cairns",
+        "x": 145.763331,
+        "y": -16.88784
+      }
+    },
+    {
+      "city": "Hamilton",
+      "country": "New Zealand",
+      "file": "hamilton.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Hamilton",
+        "x": 175.289578,
+        "y": -37.778269
+      }
+    },
+    {
+      "city": "Townsville",
+      "country": "Australia",
+      "file": "townsville.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Townsville",
+        "x": 146.769997,
+        "y": -19.24995
+      }
+    },
+    {
+      "city": "Dunedin",
+      "country": "New Zealand",
+      "file": "dunedin.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Dunedin",
+        "x": 170.491016,
+        "y": -45.885423
+      }
+    },
+    {
+      "city": "Darwin",
+      "country": "Australia",
+      "file": "darwin.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Darwin",
+        "x": 130.850039,
+        "y": -12.425354
+      }
+    },
+    {
+      "city": "Bendigo",
+      "country": "Australia",
+      "file": "bendigo.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Bendigo",
+        "x": 144.28002,
+        "y": -36.759993
+      }
+    },
+    {
+      "city": "Hobart",
+      "country": "Australia",
+      "file": "hobart.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Hobart",
+        "x": 147.29503,
+        "y": -42.850009
+      }
+    },
+    {
+      "city": "Mandurah",
+      "country": "Australia",
+      "file": "mandurah.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Mandurah",
+        "x": 115.747057,
+        "y": -32.523483
+      }
+    },
+    {
+      "city": "Rockhampton",
+      "country": "Australia",
+      "file": "rockhampton.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Rockhampton",
+        "x": 150.520001,
+        "y": -23.363911
+      }
+    },
+    {
+      "city": "Napier",
+      "country": "New Zealand",
+      "file": "napier.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Napier",
+        "x": 176.926451,
+        "y": -39.490001
+      }
+    },
+    {
+      "city": "Orange",
+      "country": "Australia",
+      "file": "orange.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Orange",
+        "x": 149.099984,
+        "y": -33.279998
+      }
+    },
+    {
+      "city": "Kalgoorlie",
+      "country": "Australia",
+      "file": "kalgoorlie.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Kalgoorlie",
+        "x": 121.460018,
+        "y": -30.735399
+      }
+    },
+    {
+      "city": "Mount Isa",
+      "country": "Australia",
+      "file": "mount-isa.jpg",
+      "prompt_template": "main",
+      "parameters": {
+        "city": "Mount Isa",
+        "x": 139.490028,
+        "y": -20.723865
+      }
+    },
+    {
+      "city": "Dublin",
+      "country": "Ireland",
+      "file": "dublin.jpg",
+      "prompt_template": "lab",
+      "parameters": {
+        "city": "Dublin",
+        "x": -6.26,
+        "y": 53.35,
+        "cityWithCountry": "Dublin, Ireland"
+      }
+    },
+    {
+      "city": "Miami",
+      "country": "United States of America",
+      "file": "miami.jpg",
+      "prompt_template": "lab",
+      "parameters": {
+        "city": "Miami",
+        "x": -80.2,
+        "y": 25.76,
+        "cityWithCountry": "Miami, United States"
+      }
+    },
+    {
+      "city": "Hong Kong",
+      "country": "Hong Kong S.A.R.",
+      "file": "hong-kong.jpg",
+      "prompt_template": "hongKong",
+      "parameters": {
+        "city": "Hong Kong",
+        "x": 114.183064,
+        "y": 22.306927
+      }
+    }
+  ]
+}

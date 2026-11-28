@@ -115,7 +115,7 @@ export class Renderer {
  cityLightTexture(city,color,district,layer='outskirts'){
   this.cityTextures??=new Map();const key=city.name+'/'+city.x+'/'+city.y+'/'+color+'/'+layer;if(this.cityTextures.has(key))return this.cityTextures.get(key);
   const canvas=document.createElement('canvas'),size=48;canvas.width=canvas.height=size;const c=canvas.getContext('2d'),pixels=c.createImageData(size,size),rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));let seed=0;for(const char of city.name)seed=(Math.imul(seed,31)+char.charCodeAt(0))>>>0;const phase=seed/4294967296*Math.PI*2;
-  for(let y=0;y<size;y++)for(let x=0;x<size;x++){const i=(y*size+x)*4,density=cityLightDensity(district,((x+.5)/size*2-1)*district.radius,(1-(y+.5)/size*2)*district.radius,phase,layer==='core');pixels.data[i]=rgb[0];pixels.data[i+1]=rgb[1];pixels.data[i+2]=rgb[2];pixels.data[i+3]=Math.round(255*density);}c.putImageData(pixels,0,0);this.cityTextures.set(key,canvas);return canvas;
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){const i=(y*size+x)*4,density=cityLightDensity(district,((x+.5)/size*2-1)*district.radius,(1-(y+.5)/size*2)*district.radius,phase,layer==='core');pixels.data[i]=rgb[0];pixels.data[i+1]=rgb[1];pixels.data[i+2]=rgb[2];pixels.data[i+3]=Math.round(255*(layer==='scar'?Math.min(1,density*3):density));}c.putImageData(pixels,0,0);this.cityTextures.set(key,canvas);return canvas;
  }
  clipCityLand(){
   if(!this.land)return false;const key=[this.width,this.height,this.zoom,this.pan.x,this.pan.y].join('/');if(this.cityLandSource!==this.land||this.cityLandKey!==key){const path=new Path2D();for(const shift of [-this.worldWidth,0,this.worldWidth])for(const f of this.land.features){const polygons=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;for(const polygon of polygons)for(const ring of polygon){ring.forEach(([x,y],i)=>{const p=this.rawProject(x,y);if(i)path.lineTo(p.x+shift,p.y);else path.moveTo(p.x+shift,p.y);});path.closePath();}}this.cityLandSource=this.land;this.cityLandKey=key;this.cityLandPath=path;}this.ctx.clip(this.cityLandPath,'evenodd');return true;
@@ -147,16 +147,28 @@ export class Renderer {
   const cities=this.mapCities(sim);
   if(this.cityDistrictSource!==this.mapCityKey){this.cityDistrictSource=this.mapCityKey;this.cityDistricts=new Map();this.cityTextures?.clear();}
   const c=this.ctx,labels=[],records=cities.map(city=>{if(!this.cityDistricts.has(city))this.cityDistricts.set(city,cityDistrict(city,cities));const district=this.cityDistricts.get(city);return {city,district,color:this.factionInk(sim,city.team),life:cityLightState(city),radius:district.radius*this.scale};});
-  c.save();if(this.clipCityLand())for(const {city,district,color,life,radius} of records){const base=populationLight(city.initial??city.pop),alpha=base.alpha*(this.layers.population?1:.65);for(const p of this.copies(city.x,city.y,Math.max(80,radius))){const loss=1-life.core;
-   if(loss>0){
-    c.save();
-    c.globalAlpha=Math.min(.94,loss*1.2);
+  c.save();
+  if(this.clipCityLand())for(const {city,district,color,life,radius} of records){
+   const base=populationLight(city.initial??city.pop),alpha=base.alpha*(this.layers.population?1:.65);
+   for(const p of this.copies(city.x,city.y,Math.max(80,radius))){
+    this.damagedCityGlow(city,p,color,radius,alpha*life.outskirts,district,'outskirts',life.outskirts);
+    this.damagedCityGlow(city,p,color,radius,alpha*life.core**2,district,'core',life.core);
+    if(this.selectedCity===city.name){
+     this.damagedCityGlow(city,p,'#74f1a3',radius,.3*life.outskirts,district,'outskirts',life.outskirts);
+     this.damagedCityGlow(city,p,'#74f1a3',radius,.3*life.core,district,'core',life.core);
+    }
+    const loss=1-life.core;
+    if(loss<=0)continue;
+    // Composite damage last so selected-city lighting cannot erase the scar.
+    c.save();c.globalAlpha=Math.min(.94,loss*1.2);
     c.drawImage(this.cityLightTexture(city,'#651721',district,'outskirts'),p.x-radius,p.y-radius,radius*2,radius*2);
-    c.globalAlpha=Math.min(1,loss*1.65);
-    c.drawImage(this.cityLightTexture(city,'#080608',district,'core'),p.x-radius,p.y-radius,radius*2,radius*2);
+    c.globalAlpha=Math.min(1,loss*2);
+    const scarRadius=radius*Math.min(1,.3+loss*.7+(1-life.outskirts)*.3);
+    c.drawImage(this.cityLightTexture(city,'#080608',district,'scar'),p.x-scarRadius,p.y-scarRadius,scarRadius*2,scarRadius*2);
     c.restore();
    }
-   this.damagedCityGlow(city,p,color,radius,alpha*life.outskirts,district,'outskirts',life.outskirts);this.damagedCityGlow(city,p,color,radius,alpha*life.core**2,district,'core',life.core);if(this.selectedCity===city.name){this.damagedCityGlow(city,p,'#74f1a3',radius,.3*life.outskirts,district,'outskirts',life.outskirts);this.damagedCityGlow(city,p,'#74f1a3',radius,.3*life.core,district,'core',life.core);}}}c.restore();
+  }
+  c.restore();
   for(const {city,color,life,radius} of records)for(const p of this.copies(city.x,city.y,Math.max(80,radius))){const size=cityMarkerSize(city.pop);c.save();c.globalAlpha=city.dead?.1:.3+.5*life.core;c.translate(p.x,p.y);c.rotate(Math.PI/4);c.fillStyle=casualtyColor(color,life.core);c.fillRect(-size/2,-size/2,size,size);c.restore();
    if(city.name.toLowerCase()==='jakarta'&&sim.mode==='war')continue;if(!cityLabelVisible(city,this.zoom,this.selectedCity))continue;const name=city.name.toUpperCase(),pop=`${city.pop.toFixed(2)}M`,showPop=this.layers.population&&city.name!==this.selectedCity&&city.pop>=(city.initial??city.pop),height=showPop?27:15;c.font='8px Consolas,monospace';const width=Math.max(c.measureText(name).width,showPop?c.measureText(pop).width:0)+8,gap=Math.max(6,size/2+3),anchors=[{x:p.x+gap,y:p.y-15},{x:p.x-width-gap,y:p.y-15},{x:p.x+gap,y:p.y+4},{x:p.x-width-gap,y:p.y+4}];const box=anchors.map(a=>({...a,width,height})).find(a=>a.x>=0&&a.y>=0&&a.x+width<=this.width&&a.y+height<=this.height&&!labels.some(b=>a.x<b.x+b.width&&a.x+width>b.x&&a.y<b.y+b.height&&a.y+height>b.y));if(box){labels.push(box);this.text(name,box.x+4,box.y+10,color+'bb',8);if(showPop)this.text(pop,box.x+4,box.y+22,'#82959f',8);}
   }}

@@ -1,3 +1,4 @@
+import {cityAsset,cityCountry} from './city-identity.js';
 import {LiveSessionClient} from './live-sessions.js';
 import {NavalPlanner} from './naval-planner.js';
 import {resetLocalState} from './reset-state.js';
@@ -81,7 +82,28 @@ function renderFleet(){const builder=$('fleet-builder');builder.hidden=fleetDraf
 $('deployment-list').onclick=e=>{const b=e.target.closest('[data-type]');if(!b)return;selectedId=null;targetingId=null;renderer.targeting=false;renderer.selected=null;const type=b.dataset.type;if(TYPES[type].domain==='sea'){if(fleetDraft.length===6){toast('A classic fleet contains at most six ships.');return;}if(fleetDraft.filter(t=>t===type).length>=sim.stock[sim.playerTeam][type]){toast('No more ships of this type available.');return;}fleetDraft.push(type);deployType=type;toast(fleetDraft.length===6?'Fleet ready. Click inside your maritime deployment zone.':`Fleet ${fleetDraft.length}/6. Fill all six slots to place.`);}else{fleetDraft=[];deployType=type;toast(`Place ${TYPES[type].name.toLowerCase()} on land inside your territory.`);}renderFleet();inspectorSignature='';updateUI();};
 $('fleet-builder').onclick=e=>{const remove=e.target.closest('[data-remove]');if(remove){fleetDraft.splice(+remove.dataset.remove,1);if(!fleetDraft.length)deployType=null;renderFleet();updateUI();}else if(e.target.closest('#clear-fleet')){fleetDraft=[];deployType=null;renderFleet();updateUI();}};
 function modeControls(u){return (MODES[u.type]||[]).map(m=>{const nuclear=['launch','nuclear'].includes(m.id),locked=nuclear&&sim.phase>2,empty=nuclear&&u.ammo<=0&&!(u.type==='bomber'&&sim.units.some(h=>h.id===u.originalHomeId&&!h.dead&&h.stockNukes>0));return `<button data-mode="${m.id}" class="mode-button ${u.mode===m.id?'active':''}" title="${locked?'Preparation unlocks at DEFCON 2':empty?'No nuclear payload remaining':`Prepare ${m.prepare} game seconds`}" ${u.dead||sim.ended||!sim.started||locked||empty?'disabled':''}>${m.name}${locked?' / DEFCON 2':empty?' / EMPTY':u.mode===m.id?' ●':''}</button>`;}).join('');}
-function renderInspector(){const u=selected();$('unit-count').textContent=u?`CONTACT ${u.id}`:'NO CONTACT';if(!u){if(inspectorSignature!=='empty')renderHTML($('inspector'),'<div class="inspector-empty"><span>⌖</span><h3>Awaiting selection</h3><p>Left click a unit.<br>Right click to change state.</p></div>');inspectorSignature='empty';return;}
+function renderInspector(){
+ let city=sim.cities.find(city=>city.name===renderer.selectedCity);
+ if(!city&&renderer.selectedCity==='Gedung DPR'){
+  city=sim.cities.find(city=>city.name==='Jakarta')||{name:'Jakarta',x:106.8456,y:-6.2088};
+ }
+ if(city){
+  $('unit-count').textContent='CITY';
+  document.querySelector('#panel-info .panel-heading h2').textContent='City inspector';
+  if($('inspector').querySelector('.city-identity')?.dataset.city!==city.name){
+   renderHTML($('inspector'),`<article class="city-identity" data-city="${esc(city.name)}"><img loading="lazy" decoding="async" src="${esc(cityAsset(city))}" alt="Illustration of everyday life and local architecture in ${esc(city.name)}" width="768" height="512"><div><h3>${esc(city.name)}</h3><p>${esc(cityCountry(city))}</p><small>AI-generated cultural illustration</small><strong id="city-survivors"></strong><span>Simulated population remaining / before impact</span></div></article>`);
+   inspectorSignature='city/'+city.name;
+  }
+  const counter=$('city-survivors'),hasPopulation=Number.isFinite(city.pop);
+  counter.hidden=!hasPopulation;counter.nextElementSibling.hidden=!hasPopulation;
+  if(hasPopulation){
+   counter.textContent=renderer.populationCount(city);
+   counter.style.color=city.pop<(city.initial??city.pop)?'var(--red)':'var(--ink)';
+  }
+  return;
+ }
+ document.querySelector('#panel-info .panel-heading h2').textContent='Unit inspector';
+ const u=selected();$('unit-count').textContent=u?`CONTACT ${u.id}`:'NO CONTACT';if(!u){if(inspectorSignature!=='empty')renderHTML($('inspector'),'<div class="inspector-empty"><span>⌖</span><h3>Awaiting selection</h3><p>Left click a unit.<br>Right click to change state.</p></div>');inspectorSignature='empty';return;}
  const cooldown=u.type==='battleship'&&TYPES[sim.units.find(v=>v.id===u.target)?.type]?.domain==='air'?(u.aaMissileCooldown||0):u.cooldown;
  const signature=JSON.stringify([u.id,u.hp,u.target,u.mode,u.flightPhase,Math.ceil(u.stateTimer),Math.ceil(cooldown),u.fighters,u.bombers,u.ammo,u.stockNukes,Math.floor(u.fuel),u.dead,u.landed,!!u.order,u.returning,sim.phase,targetingId,JSON.stringify(u.launchQueue),u.bomberPayload,u.fighterPayload,u.payload,u.bombs]);if(signature===inspectorSignature)return;inspectorSignature=signature;
  const t=TYPES[u.type],own=u.team===sim.playerTeam,friendly=sim.allied(u.team,sim.playerTeam),base=['carrier','airbase'].includes(u.type),nuclear=['silo','submarine','bomber'].includes(u.type),modes=own&&live(u)?modeControls(u):'',fleet=sim.fleets.find(f=>f.id===u.fleetId),members=fleet?sim.units.filter(v=>fleet.members.includes(v.id)&&live(v)):[];
@@ -94,8 +116,8 @@ $('contacts').onclick=e=>{const b=e.target.closest('[data-contact]');if(!b)retur
 function renderPopulation(){
  const panel=$('population-impact'),lab=sim.mode==='lab'&&sim.labTypes.includes('population');
  const cities=sim.cities.filter(c=>renderer.selectedCity?c.name===renderer.selectedCity:lab||c.pop<(c.initial??c.pop));
- panel.hidden=!cities.length;
- if(cities.length)renderHTML(panel,`<div class="section-heading"><h2>POPULATION REMAINING</h2></div>${cities.map(c=>`<button class="city-impact" data-city="${esc(c.name)}"><span>${esc(c.name)}<strong>${renderer.populationCount(c)}</strong></span></button>`).join('')}`);
+ panel.hidden=!!renderer.selectedCity||!cities.length;
+ if(!panel.hidden)renderHTML(panel,`<div class="section-heading"><h2>POPULATION REMAINING</h2></div>${cities.map(c=>`<button class="city-impact" data-city="${esc(c.name)}"><span>${esc(c.name)}<strong>${renderer.populationCount(c)}</strong></span></button>`).join('')}`);
 }
 $('population-impact').onclick=e=>{const button=e.target.closest('[data-city]'),city=button&&sim.cities.find(c=>c.name===button.dataset.city);if(city){renderer.selectedCity=city.name;renderer.focus(city.x,city.y,Math.max(3.5,renderer.zoom));updateUI();}};
 function updateUI(){

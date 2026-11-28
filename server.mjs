@@ -6,7 +6,7 @@ import {timingSafeEqual} from 'node:crypto';
 import {openDatabase} from './server/sqlite.js';
 import {sessionApi} from './server/api.js';
 const root=path.resolve('public'),db=openDatabase(path.resolve(process.env.DATA_DIR||'data'));
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.ogg':'audio/ogg'};
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.ogg':'audio/ogg'};
 const server=http.createServer(async(req,res)=>{try{
  if(process.env.GAME_PASSWORD){const supplied=Buffer.from((req.headers.authorization||'').replace(/^Basic /,''),'base64').toString().split(':').slice(1).join(':'),a=Buffer.from(supplied),b=Buffer.from(process.env.GAME_PASSWORD);if(a.length!==b.length||!timingSafeEqual(a,b)){res.writeHead(401,{'WWW-Authenticate':'Basic realm="DEFCON command"'}).end('Sign in required.');return;}}
  const url=new URL(req.url,(req.headers['x-forwarded-proto']==='https'?'https://':'http://')+req.headers.host),pathname=decodeURIComponent(url.pathname);
