@@ -54,15 +54,15 @@ export class CarrierScene{
    if(!img.complete||!img.naturalWidth)continue;
    const travel=(t*(air?38:5)+a.id*71)%(w+160)-80;
    const x=a.id%2?travel:w-travel,y=air?44+(a.id%3)*22:116+(a.id%3)*15;
-   const width=air?(a.type==='bomber'?91:72):95,height=width*img.height/img.width;
-   c.save();c.translate(x,y+Math.sin(t+a.id)*(air?5:1));if(a.id%2)c.scale(-1,1);
+   const width=air?(a.type==='bomber'?105:80):95,height=width*img.height/img.width;
+   c.save();c.translate(x,y+Math.sin(t+a.id)*(air?5:1));if(a.id%2)c.scale(-1,1);if(air)c.rotate(Math.sin(t*.65+a.id)*.09);
    if(!air){c.strokeStyle='#c4e2df88';c.lineWidth=2;c.beginPath();c.moveTo(8,3);c.lineTo(width*.85,4);c.stroke();}
    c.drawImage(img,-width/2,-height,width,height);c.restore();
   }
   c.save();c.translate(240,199+Math.sin(t*1.2)*1.2);c.rotate(Math.sin(t*.6)*.004);const ship=this.images.carrier;if(ship.complete&&ship.naturalWidth){const scale=Math.min(155/ship.width,180/ship.height);c.drawImage(ship,-ship.width*scale/2,-ship.height*scale/2,ship.width*scale,ship.height*scale);}c.restore();
   if(state.damaged){for(let i=0;i<8;i++){const k=(t*.16+i/8)%1;c.fillStyle=`rgba(20,22,25,${.3*(1-k)})`;c.beginPath();c.ellipse(263+Math.sin(i)*4+k*18,186-k*96,7+k*16,9+k*20,0,0,Math.PI*2);c.fill();}}
   if(!reduced){
-   state.shots.slice(0,24).forEach((s,i)=>{const k=(t*1.7+i*.31)%1,out=s.sourceId===u.id,x=out?260+(i%2?1:-1)*k*190:40+(1-k)*220,y=out?160-k*100:55+k*105;c.strokeStyle=s.kind==='gun'?'#ffe4a5':'#f4b58b';c.lineWidth=s.kind==='gun'?1:2;c.beginPath();c.moveTo(x-7,y-4);c.lineTo(x,y);c.stroke();});
+   drawCarrierCombat(c,state.shots,u,t);
    for(const p of this.pulses)drawCarrierImpact(c,p,(now-p.at)/1000);
    if(state.climate==='arctic'){c.fillStyle='#e5eff4a0';for(let i=0;i<26;i++)c.fillRect((i*83+t*9)%w,(i*43+t*17)%h,1.4,2);}
   }
@@ -83,5 +83,40 @@ export function drawCarrierImpact(c,p,age){
  c.globalAlpha=1;
  if(age>.15)for(let i=0;i<8;i++){const k=age-.15,r=5+k*10,px=x+Math.sin(i*7+p.id)*(6+k*7)+k*8,py=y-k*(17+i*3);
   const smoke=c.createRadialGradient(px,py,0,px,py,r);smoke.addColorStop(0,`rgba(36,34,33,${Math.max(0,.48*(1-age/2.6))})`);smoke.addColorStop(1,'rgba(36,34,33,0)');c.fillStyle=smoke;c.fillRect(px-r,py-r,r*2,r*2);}
+ c.restore();
+}
+
+// A visual salvo represents one simulated attack; particle count never changes damage.
+export function drawCarrierCombat(c,shots,u,t){
+ c.save();
+ for(const s of shots.slice(0,24)){
+  const outgoing=s.sourceId===u.id,seed=s.id||0,side=seed%2?1:-1,origin={x:240+side*29,y:191+(seed%3)*12};
+  const sky={x:35+(seed*79)%410,y:28+(seed%4)*19};
+  if(s.kind==='bomb'&&!outgoing){
+   for(let i=0;i<3;i++){const k=(t*.6+seed*.17+i*.19)%1,x=sky.x+(240-sky.x)*k,y=sky.y+(216-sky.y)*k*k;
+    c.save();c.translate(x,y);c.rotate(Math.atan2(2*k*(216-sky.y),240-sky.x));c.fillStyle='#252a2b';c.strokeStyle='#b5bdc0';c.lineWidth=.6;c.beginPath();c.ellipse(0,0,4+k*2,1.6+k,0,0,Math.PI*2);c.fill();c.stroke();c.fillRect(-7,-3,3,6);c.restore();
+   }continue;
+  }
+  const gun=s.kind==='gun',count=gun?14:3;
+  for(let i=0;i<count;i++){
+   const k=(t*(gun?2.2:.65)+seed*.13+i/(gun?18:4))%1;
+   if(gun&&Math.floor(t*9+seed)%5===0)continue;
+   const start=outgoing?origin:sky,end=outgoing?{x:sky.x+(i%4-1.5)*11,y:sky.y+(i%3)*8}:origin;
+   const bend=gun?0:48,point=q=>({x:start.x+(end.x-start.x)*q,y:start.y+(end.y-start.y)*q-Math.sin(q*Math.PI)*bend});
+   const p=point(k),tail=point(Math.max(0,k-(gun?.035:.13)));
+   if(!gun){
+    c.strokeStyle='rgba(209,222,220,.32)';c.lineWidth=2.5;c.beginPath();c.moveTo(start.x,start.y);const mid=point(k*.5);c.quadraticCurveTo(mid.x,mid.y-14,p.x,p.y);c.stroke();
+    const flame=c.createRadialGradient(tail.x,tail.y,0,tail.x,tail.y,8);flame.addColorStop(0,'#fff2c8dc');flame.addColorStop(.3,'#ff8e369c');flame.addColorStop(1,'#ff6a0000');c.fillStyle=flame;c.fillRect(tail.x-8,tail.y-8,16,16);
+   }
+   c.strokeStyle=gun?'#ffe2a6':'#e8edf0';c.lineWidth=gun?1:2;c.beginPath();c.moveTo(tail.x,tail.y);c.lineTo(p.x,p.y);c.stroke();
+   if(outgoing&&k<.12){c.fillStyle=gun?'#fff2c9c0':'#ffac69a0';c.beginPath();c.ellipse(origin.x,origin.y,gun?5:9,gun?3:6,0,0,Math.PI*2);c.fill();}
+  }
+  // Small flak blooms along outgoing AA, separate from confirmed hull impacts.
+  if(outgoing&&gun)for(let i=0;i<4;i++){
+   const k=(t*.8+seed*.2+i*.25)%1,x=sky.x+(i-1.5)*22,y=sky.y+i%2*14;
+   const r=2+k*8,smoke=c.createRadialGradient(x,y,0,x,y,r);smoke.addColorStop(0,`rgba(35,34,32,${.6*(1-k)})`);smoke.addColorStop(1,'rgba(35,34,32,0)');c.fillStyle=smoke;c.fillRect(x-r,y-r,r*2,r*2);
+   if(k<.15){c.fillStyle='#ffd69a';c.fillRect(x-1,y-1,2,2);}
+  }
+ }
  c.restore();
 }
