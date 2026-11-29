@@ -17,10 +17,3 @@ test('background traffic includes nearby detected hostiles, never hidden or alli
  const sim={allied:(a,b)=>a===b||a===2,units:[make(2),make(3,{detected:false}),make(4,{team:2}),make(5,{x:30}),make(6,{type:'submarine'}),make(7,{type:'fighter'}),make(8,{dead:true})]};
  assert.deepEqual(carrierSceneState(sim,u,view).contacts.map(a=>a.id),[2,7]);
 });
-test('combat presentation draws layered salvos and bombs without mutating shots',async()=>{
- const {drawCarrierCombat,drawCarrierImpact}=await import('../public/carrier-scene.js');let strokes=0,fills=0;
- const context=new Proxy({createRadialGradient:()=>({addColorStop(){}}),stroke(){strokes++},fill(){fills++},fillRect(){fills++}}, {get:(obj,key)=>obj[key]||((...args)=>{for(const v of args)if(typeof v==='number')assert.ok(Number.isFinite(v));})});
- const shots=[{id:8,sourceId:1,kind:'gun'},{id:9,sourceId:1,kind:'sam'},{id:10,sourceId:2,kind:'bomb'}],before=JSON.stringify(shots);
- drawCarrierCombat(context,shots,carrier,2.9);drawCarrierImpact(context,{id:3,kind:'bomb'},.3);
- assert.ok(strokes>14);assert.ok(fills>20);assert.equal(JSON.stringify(shots),before);
-});

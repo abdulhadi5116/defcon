@@ -9,3 +9,5 @@ data/
 .wrangler/
 .dev.vars*
 wrangler.frontend.local.jsonc
+
+public/generated/

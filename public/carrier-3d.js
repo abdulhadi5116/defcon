@@ -1,0 +1,106 @@
+import * as T from './generated/three.js';
+import {makeWarship,makeAircraft} from './naval-models.js';
+const oceanVertex=`
+ uniform float time;uniform float travel;varying vec3 world;varying vec3 normalWave;
+ float wave(vec2 p){return sin(p.x*.32+p.y*.18+time*1.2)*.34+sin(p.x*.61-p.y*.4+time*1.65)*.17+sin(p.y*1.7+p.x*.8+time*2.2)*.065;}
+ void main(){vec3 p=position;p.z+=travel;float y=wave(p.xz);p.y=y;world=p;normalWave=normalize(vec3((wave(p.xz-vec2(.08,0.))-wave(p.xz+vec2(.08,0.)))/.16,1.,(wave(p.xz-vec2(0.,.08))-wave(p.xz+vec2(0.,.08)))/.16));gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
+const oceanFragment=`
+ uniform float time;uniform float cold;uniform float moving;varying vec3 world;varying vec3 normalWave;
+ float hashSea(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float noiseSea(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hashSea(i),hashSea(i+vec2(1,0)),f.x),mix(hashSea(i+vec2(0,1)),hashSea(i+vec2(1,1)),f.x),f.y);}
+ float heightSea(vec2 p){return sin(p.x*.29+p.y*.2+time*1.2+noiseSea(p*.11)*3.)*.29+sin(p.y*.41-p.x*.3+time*1.5+noiseSea(p*.19)*2.)*.19+(noiseSea(p*2.7+vec2(time*.16,time*.08))-.5)*.07;}
+ void main(){vec2 p=world.xz;float phase=time;
+ vec3 n=normalize(vec3((heightSea(p-vec2(.055,0.))-heightSea(p+vec2(.055,0.)))/.11,1.,(heightSea(p-vec2(0.,.055))-heightSea(p+vec2(0.,.055)))/.11));
+ vec3 v=normalize(cameraPosition-world),sun=normalize(vec3(-.6,.55,-.45));
+ float fres=pow(1.-max(dot(n,v),0.),3.);float sparkle=pow(max(dot(reflect(-sun,n),v),0.),135.);float diffuse=max(dot(n,sun),0.);
+ vec3 deep=mix(vec3(.005,.035,.065),vec3(.025,.068,.09),cold),sky=mix(vec3(.34,.51,.59),vec3(.46,.52,.57),cold);
+ vec3 col=mix(deep*(.7+diffuse*.7),sky,fres*.2)+vec3(1.,.83,.54)*sparkle*.6;
+ float crease=sin(p.x*.71+p.y*.46+phase*1.7)+sin(p.x*1.31-p.y*.93+phase*1.21)+sin(p.x*2.7+p.y*1.7+phase*2.1)*.3;
+ float foam=0.;
+ float stern=step(12.,world.z)*step(world.z,70.);float wake=exp(-pow((abs(world.x)-(2.5+(world.z-12.)*.12))/.8,2.))*stern*exp(-(world.z-12.)*.035)*moving;
+ foam+=wake*(.2+.45*noiseSea(vec2(world.x*3.,world.z*2.-time*4.)));col=mix(col,vec3(.72,.83,.8),clamp(foam,0.,.8));
+ float fog=1.-exp(-length(world.xz-cameraPosition.xz)*.0038);gl_FragColor=vec4(mix(col,sky*.85,fog),1.);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`;
+const skyVertex=`varying vec3 direction;void main(){direction=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const skyFragment=`uniform float time;uniform float cold;varying vec3 direction;
+ float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+ void main(){vec3 d=normalize(direction);float h=max(0.,d.y);vec3 horizon=mix(vec3(.36,.52,.64),vec3(.5,.56,.62),cold),zenith=mix(vec3(.035,.16,.34),vec3(.25,.32,.4),cold);vec3 color=mix(horizon,zenith,smoothstep(0.,.55,h));
+ vec2 uv=d.xz/(h+.23)*2.8+vec2(time*.012,0.);float cloud=0.,amp=.5;for(int i=0;i<5;i++){cloud+=noise(uv)*amp;uv=uv*2.04+1.7;amp*=.5;}
+ float cover=smoothstep(.52-cold*.11,.78,cloud)*smoothstep(0.,.12,h);color=mix(color,mix(vec3(.84,.84,.77),vec3(.64,.66,.68),cold),cover);
+ float sun=pow(max(dot(d,normalize(vec3(-.6,.55,-.45))),0.),120.);color+=vec3(1.,.75,.4)*sun*(1.-cold*.8);gl_FragColor=vec4(color,1.);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`;
+function particleTexture(){const c=document.createElement('canvas');c.width=c.height=64;const ctx=c.getContext('2d'),r=ctx.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.18,'#fffe');r.addColorStop(.5,'#fff7');r.addColorStop(1,'#fff0');ctx.fillStyle=r;ctx.fillRect(0,0,64,64);return new T.CanvasTexture(c);}
+export class NavalInspector{
+ constructor(host){
+  this.renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));this.renderer.setSize(480,300,false);this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.05;
+  this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.canvas=this.renderer.domElement;this.canvas.setAttribute('role','img');this.canvas.setAttribute('aria-label','Third-person naval view');host.replaceChildren(this.canvas);
+  this.scene=new T.Scene();this.scene.fog=new T.FogExp2(0x8dabae,.0035);this.camera=new T.PerspectiveCamera(48,1.6,.25,900);this.camera.position.set(0,12,33);this.camera.lookAt(0,2,-18);
+  this.scene.add(new T.HemisphereLight(0xc6dce8,0x263638,2));this.sun=new T.DirectionalLight(0xffe1ac,3.2);this.sun.position.set(-50,70,-40);this.sun.castShadow=true;this.sun.shadow.mapSize.set(1024,1024);Object.assign(this.sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:160});this.sun.shadow.bias=-.0004;this.scene.add(this.sun);
+  this.water=new T.Mesh(new T.PlaneGeometry(1100,1100,160,160).rotateX(-Math.PI/2),new T.ShaderMaterial({uniforms:{time:{value:0},travel:{value:0},cold:{value:0},moving:{value:0}},vertexShader:oceanVertex,fragmentShader:oceanFragment}));this.scene.add(this.water);
+  this.sky=new T.Mesh(new T.SphereGeometry(750,28,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{time:{value:0},cold:{value:0}},vertexShader:skyVertex,fragmentShader:skyFragment}));this.scene.add(this.sky);
+  this.ship=makeWarship();this.scene.add(this.ship);
+  this.modelReady=new T.GLTFLoader().loadAsync('./assets/units/3d/carrier.glb').then(gltf=>{
+   const model=gltf.scene;model.rotation.y=Math.PI/2;model.updateMatrixWorld(true);const bounds=new T.Box3().setFromObject(model),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3()),scale=32/size.z;
+   model.scale.multiplyScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale-1.5,-center.z*scale);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+   this.ship.clear();this.ship.add(model);for(let i=0;i<4;i++){const p=makeAircraft();p.scale.setScalar(.55);p.position.set(-2.5,1.5,-7+i*3.5);this.ship.add(p);}
+   this.modelLoaded=true;
+  }).catch(error=>{console.warn('Carrier model unavailable:',error.message);});
+this.contacts=new Map();this.seenHits=new Set();this.effects=[];this.shots=new Map();this.unit=null;this.cold=0;this.last=0;
+  this.sparkGeometry=new T.BufferGeometry();this.sparkPositions=new Float32Array(540*3);this.sparkColors=new Float32Array(540*3);this.sparkGeometry.setAttribute('position',new T.BufferAttribute(this.sparkPositions,3));this.sparkGeometry.setAttribute('color',new T.BufferAttribute(this.sparkColors,3));this.sparkGeometry.setDrawRange(0,0);
+  this.sparks=new T.Points(this.sparkGeometry,new T.PointsMaterial({size:.85,map:particleTexture(),transparent:true,vertexColors:true,blending:T.AdditiveBlending,depthWrite:false}));this.sparks.frustumCulled=false;this.scene.add(this.sparks);
+  this.smokeGeometry=new T.BufferGeometry();this.smokePositions=new Float32Array(160*3);this.smokeColors=new Float32Array(160*3);this.smokeGeometry.setAttribute('position',new T.BufferAttribute(this.smokePositions,3));this.smokeGeometry.setAttribute('color',new T.BufferAttribute(this.smokeColors,3));this.smokeGeometry.setDrawRange(0,0);
+  this.smoke=new T.Points(this.smokeGeometry,new T.PointsMaterial({size:3.4,map:particleTexture(),transparent:true,opacity:.4,vertexColors:true,depthWrite:false}));this.smoke.frustumCulled=false;this.scene.add(this.smoke);
+  this.snowPositions=new Float32Array(90*3);const snowGeometry=new T.BufferGeometry();snowGeometry.setAttribute('position',new T.BufferAttribute(this.snowPositions,3));this.snow=new T.Points(snowGeometry,new T.PointsMaterial({color:0xe5edf3,size:.14,transparent:true,opacity:.7,depthWrite:false}));this.snow.frustumCulled=false;this.scene.add(this.snow);
+  this.flash=new T.PointLight(0xff7926,0,25,1.5);this.flash.position.set(0,4,4);this.scene.add(this.flash);
+  this.tracers=new T.InstancedMesh(new T.CylinderGeometry(.035,.035,1,4),new T.MeshBasicMaterial({color:0xffd98b}),256);this.tracers.count=0;this.tracers.frustumCulled=false;this.scene.add(this.tracers);this.projectiles=new T.InstancedMesh(new T.SphereGeometry(1,6,4),new T.MeshStandardMaterial({color:0x282f33,metalness:.6,roughness:.5}),48);this.projectiles.count=0;this.projectiles.frustumCulled=false;this.scene.add(this.projectiles);
+  this.fire=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshBasicMaterial({transparent:true,opacity:.84,depthWrite:false}),48);this.fire.count=0;this.fire.frustumCulled=false;this.scene.add(this.fire);
+  this.matrix=new T.Object3D();this.color=new T.Color();this.up=new T.Vector3(0,1,0);this.vector=new T.Vector3();
+  this.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.contextLost=true;});this.canvas.addEventListener('webglcontextrestored',()=>{this.contextLost=false;});
+ }
+ draw(state,u,sim,now,reduced){
+  if(this.contextLost||now-this.last<1000/30)return;const dt=this.last?Math.min((now-this.last)/1000,.1):0;this.last=now;const t=reduced?0:now/1000;
+  if(this.unit!==u.id){this.unit=u.id;this.seenHits=new Set(state.hits.map(h=>h.id));this.effects=[];this.shots.clear();}
+  this.cold+=(Number(state.climate==='arctic')-this.cold)*Math.min(1,dt*1.6);this.sky.material.uniforms.cold.value=this.cold;this.sky.material.uniforms.time.value=t;this.water.material.uniforms.cold.value=this.cold;this.water.material.uniforms.time.value=t;this.water.material.uniforms.travel.value=state.moving?(t*3)%35:0;this.water.material.uniforms.moving.value=Number(state.moving);
+  this.snow.visible=this.cold>.4;if(this.snow.visible){for(let i=0;i<90;i++)this.snowPositions.set([((i*7.71+t*.8)%55)-27,22-((i*3.27+t*2)%24),((i*13.47+t*.2)%90)-55],i*3);this.snow.geometry.attributes.position.needsUpdate=true;}
+  this.sun.intensity=3.2-this.cold*1.5;this.sun.color.setHex(this.cold>.5?0xd7e5ef:0xffe1ac);
+  this.ship.position.y=Math.sin(t*.9)*.14;this.ship.rotation.z=Math.sin(t*.65)*.012;this.ship.rotation.x=Math.sin(t*.8)*.008;
+  this.camera.position.set(Math.sin(t*.17)*.24,8.5+Math.sin(t*.32)*.18,29);this.camera.lookAt(0,2.3,-17);
+  const visibleIds=new Set(state.contacts.map(a=>a.id));for(const [id,item] of this.contacts)if(!visibleIds.has(id)){this.scene.remove(item.mesh);item.mesh.traverse(o=>o.geometry?.dispose());this.contacts.delete(id);}
+  for(const a of state.contacts){let item=this.contacts.get(a.id);const air=['fighter','bomber'].includes(a.type);if(!item){const mesh=air?makeAircraft(a.type==='bomber'):makeWarship(a.type==='carrier');item={mesh,air};if(!air)mesh.scale.setScalar(.7);this.contacts.set(a.id,item);this.scene.add(mesh);}
+   if(air){const cycle=(t*.045+a.id*.177)%1;item.mesh.position.set((cycle-.5)*180,13+(a.id%3)*4+Math.sin(t*.45+a.id)*2,-37-(a.id%3)*17);item.mesh.rotation.set(Math.sin(t*.8)*.05,-Math.PI/2,Math.sin(t*.6+a.id)*.23);}
+   else{const dx=((a.x-u.x+540)%360)-180,dy=a.y-u.y,heading=u.heading||0,side=Math.sin(heading)*dx-Math.cos(heading)*dy;item.mesh.position.set((side>=0?1:-1)*(23+Math.abs(side)*1.2)+Math.sin(t*.06+a.id)*5,Math.sin(t*.7+a.id)*.18,-55-(a.id%4)*18);item.mesh.rotation.y=Math.PI/2+Math.sin(a.id)*.4;item.mesh.rotation.z=Math.sin(t*.8+a.id)*.015;}
+  }
+  for(const hit of state.hits)if(!this.seenHits.has(hit.id)){this.effects.push({id:hit.id,born:now,kind:hit.kind,x:(hit.id%5-2)*.75,z:hit.id%3*3});}
+  this.seenHits=new Set(state.hits.map(h=>h.id));this.effects=this.effects.filter(e=>now-e.born<3200).slice(-10);
+  this.renderCombat(state,u,now,t,reduced);
+  const width=Math.max(1,this.canvas.parentElement.clientWidth),height=Math.round(width/1.6);if(this.width!==width){this.width=width;this.renderer.setSize(Math.min(width,640),Math.min(height,400),false);this.camera.aspect=width/height;this.camera.updateProjectionMatrix();}
+  this.renderer.render(this.scene,this.camera);
+ }
+ renderCombat(state,u,now,t,reduced){
+  let sparks=0,smoke=0,tracers=0,bombs=0,fireballs=0;const addParticle=(x,y,z,r,g,b,isSmoke=false)=>{const count=isSmoke?smoke:sparks,positions=isSmoke?this.smokePositions:this.sparkPositions,colors=isSmoke?this.smokeColors:this.sparkColors;if(count>=positions.length/3)return;positions.set([x,y,z],count*3);colors.set([r,g,b],count*3);if(isSmoke)smoke++;else sparks++;};
+  const tracer=(a,b)=>{if(tracers>=256)return;this.vector.subVectors(b,a);this.matrix.position.copy(a).add(b).multiplyScalar(.5);this.matrix.quaternion.setFromUnitVectors(this.up,this.vector.clone().normalize());this.matrix.scale.set(1,this.vector.length(),1);this.matrix.updateMatrix();this.tracers.setMatrixAt(tracers++,this.matrix.matrix);};
+  let flash=0;
+  if(!reduced)for(const s of state.shots.slice(0,20)){
+   const out=s.sourceId===u.id;
+   const actor=this.contacts.get(out?s.targetId:s.sourceId),sky=actor?.mesh.position.clone()||new T.Vector3((s.id%2?1:-1)*25,14,-45),deck=new T.Vector3(s.id%2?3:-3,2.5,4);
+   if(!this.shots.has(s.id))this.shots.set(s.id,{born:now,start:(out?deck:sky).clone(),end:(out?sky:deck).clone()});const flight=this.shots.get(s.id),age=(now-flight.born)/1000,start=s.kind==='bomb'?flight.start:out?deck:sky,end=s.kind==='bomb'?flight.end:out?sky:deck;
+   if(s.kind==='gun'){for(let i=0;i<12;i++){const k=(age*1.7+i*.063)%1,a=start.clone().lerp(end,k),b=start.clone().lerp(end,Math.min(1,k+.026));a.x+=Math.sin(i*3)*.4;b.x+=Math.sin(i*3)*.4;tracer(a,b);}if(out&&Math.floor(age*14)%3){addParticle(deck.x,deck.y,deck.z,1,.8,.25);flash=Math.max(flash,8);}}
+   else{const k=(age*.5)%1,p=start.clone().lerp(end,k);if(s.kind==='bomb')p.y=start.y+(end.y-start.y)*k*k;else p.y+=Math.sin(k*Math.PI)*7;
+    if(bombs<48){this.matrix.position.copy(p);this.matrix.scale.set(.13,.13,s.kind==='bomb'?.5:.85);this.matrix.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),end.clone().sub(start).normalize());this.matrix.updateMatrix();this.projectiles.setMatrixAt(bombs++,this.matrix.matrix);}
+    if(s.kind!=='bomb')for(let i=0;i<16;i++){const q=Math.max(0,k-i*.006),tail=start.clone().lerp(end,q);tail.y+=Math.sin(q*Math.PI)*7;addParticle(tail.x,tail.y,tail.z,.35,.36,.35,true);}if(s.kind!=='bomb')addParticle(p.x,p.y,p.z,1,.6,.14);
+   }
+  }
+  const live=new Set(state.shots.map(s=>s.id));for(const id of this.shots.keys())if(!live.has(id))this.shots.delete(id);
+  for(const e of this.effects){const age=(now-e.born)/1000;if(!reduced){
+    if(age<.65)for(let i=0;i<6&&fireballs<48;i++){const a=i*2.4,r=(.4+age*2)*(1-age/.9);this.matrix.position.set(e.x+Math.cos(a)*age*1.7,3+age*2+Math.sin(a)*age,e.z+Math.sin(a)*age*1.5);this.matrix.quaternion.identity();this.matrix.scale.setScalar(r);this.matrix.updateMatrix();this.fire.setMatrixAt(fireballs,this.matrix.matrix);this.color.setRGB(2.2,Math.max(.15,1.2-age*1.7),.04);this.fire.setColorAt(fireballs++,this.color);}
+for(let i=0;i<42;i++){const speed=1+(i%7)*.65,angle=i*2.399,decay=Math.max(0,1-age/1.6),x=e.x+Math.cos(angle)*speed*age,y=3+Math.sin(i*4)*speed*age+3*age-2.3*age*age,z=e.z+Math.sin(angle)*speed*age;if(decay>0)addParticle(x,y,z,decay,decay*(age<.22?.88:.3),decay*.04);}
+    for(let i=0;i<18;i++){const k=age+i*.035;addParticle(e.x+Math.sin(i*7)*k*.9+k*.4,3+k*(1.4+i%4*.3),e.z+Math.cos(i*3)*k*.7,.16,.155,.15,true);}flash=Math.max(flash,80*Math.exp(-age*8));}}
+  if(state.damaged)for(let i=0;i<24;i++){const k=((reduced?0:t)*.3+i/24)%1;addParticle(2.7+k*3,4+k*8,-3+k*2,.13,.14,.14,true);}
+  this.fire.count=fireballs;this.fire.instanceMatrix.needsUpdate=true;if(this.fire.instanceColor)this.fire.instanceColor.needsUpdate=true;this.flash.intensity=flash;this.sparkGeometry.setDrawRange(0,sparks);this.sparkGeometry.attributes.position.needsUpdate=true;this.sparkGeometry.attributes.color.needsUpdate=true;this.smokeGeometry.setDrawRange(0,smoke);this.smokeGeometry.attributes.position.needsUpdate=true;this.smokeGeometry.attributes.color.needsUpdate=true;this.tracers.count=tracers;this.tracers.instanceMatrix.needsUpdate=true;this.projectiles.count=bombs;this.projectiles.instanceMatrix.needsUpdate=true;
+ }
+}
