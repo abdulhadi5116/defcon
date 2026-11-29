@@ -50,7 +50,7 @@ export class NavalInspector{
    this.ship.clear();this.ship.add(model);for(let i=0;i<4;i++){const p=makeAircraft();p.scale.setScalar(.55);p.position.set(-2.5,1.5,-7+i*3.5);this.ship.add(p);}
    this.modelLoaded=true;
   }).catch(error=>{console.warn('Carrier model unavailable:',error.message);});
-this.contacts=new Map();this.seenHits=new Set();this.effects=[];this.shots=new Map();this.unit=null;this.cold=0;this.last=0;
+this.contacts=new Map();this.contactTemplates=new Map();this.seenHits=new Set();this.effects=[];this.shots=new Map();this.unit=null;this.cold=0;this.last=0;
   this.sparkGeometry=new T.BufferGeometry();this.sparkPositions=new Float32Array(540*3);this.sparkColors=new Float32Array(540*3);this.sparkGeometry.setAttribute('position',new T.BufferAttribute(this.sparkPositions,3));this.sparkGeometry.setAttribute('color',new T.BufferAttribute(this.sparkColors,3));this.sparkGeometry.setDrawRange(0,0);
   this.sparks=new T.Points(this.sparkGeometry,new T.PointsMaterial({size:.85,map:particleTexture(),transparent:true,vertexColors:true,blending:T.AdditiveBlending,depthWrite:false}));this.sparks.frustumCulled=false;this.scene.add(this.sparks);
   this.smokeGeometry=new T.BufferGeometry();this.smokePositions=new Float32Array(160*3);this.smokeColors=new Float32Array(160*3);this.smokeGeometry.setAttribute('position',new T.BufferAttribute(this.smokePositions,3));this.smokeGeometry.setAttribute('color',new T.BufferAttribute(this.smokeColors,3));this.smokeGeometry.setDrawRange(0,0);
@@ -70,8 +70,8 @@ this.contacts=new Map();this.seenHits=new Set();this.effects=[];this.shots=new M
   this.sun.intensity=3.2-this.cold*1.5;this.sun.color.setHex(this.cold>.5?0xd7e5ef:0xffe1ac);
   this.ship.position.y=Math.sin(t*.9)*.14;this.ship.rotation.z=Math.sin(t*.65)*.012;this.ship.rotation.x=Math.sin(t*.8)*.008;
   this.camera.position.set(Math.sin(t*.17)*.24,8.5+Math.sin(t*.32)*.18,29);this.camera.lookAt(0,2.3,-17);
-  const visibleIds=new Set(state.contacts.map(a=>a.id));for(const [id,item] of this.contacts)if(!visibleIds.has(id)){this.scene.remove(item.mesh);item.mesh.traverse(o=>o.geometry?.dispose());this.contacts.delete(id);}
-  for(const a of state.contacts){let item=this.contacts.get(a.id);const air=['fighter','bomber'].includes(a.type);if(!item){const mesh=air?makeAircraft(a.type==='bomber'):makeWarship(a.type==='carrier');item={mesh,air};if(!air)mesh.scale.setScalar(.7);this.contacts.set(a.id,item);this.scene.add(mesh);}
+  const visibleIds=new Set(state.contacts.map(a=>a.id));for(const [id,item] of this.contacts)if(!visibleIds.has(id)){this.scene.remove(item.mesh);this.contacts.delete(id);}
+  for(const a of state.contacts){let item=this.contacts.get(a.id);const air=['fighter','bomber'].includes(a.type);if(!item){if(!this.contactTemplates.has(a.type))this.contactTemplates.set(a.type,air?makeAircraft(a.type==='bomber'):makeWarship(a.type==='carrier'));const mesh=this.contactTemplates.get(a.type).clone(true);item={mesh,air};if(!air)mesh.scale.setScalar(.7);this.contacts.set(a.id,item);this.scene.add(mesh);}
    if(air){const cycle=(t*.045+a.id*.177)%1;item.mesh.position.set((cycle-.5)*180,13+(a.id%3)*4+Math.sin(t*.45+a.id)*2,-37-(a.id%3)*17);item.mesh.rotation.set(Math.sin(t*.8)*.05,-Math.PI/2,Math.sin(t*.6+a.id)*.23);}
    else{const dx=((a.x-u.x+540)%360)-180,dy=a.y-u.y,heading=u.heading||0,side=Math.sin(heading)*dx-Math.cos(heading)*dy;item.mesh.position.set((side>=0?1:-1)*(23+Math.abs(side)*1.2)+Math.sin(t*.06+a.id)*5,Math.sin(t*.7+a.id)*.18,-55-(a.id%4)*18);item.mesh.rotation.y=Math.PI/2+Math.sin(a.id)*.4;item.mesh.rotation.z=Math.sin(t*.8+a.id)*.015;}
   }
