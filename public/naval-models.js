@@ -11,8 +11,8 @@ function deckTexture(){const canvas=document.createElement('canvas');canvas.widt
  c.strokeStyle='#dddcc5';c.lineWidth=4;c.strokeRect(125,40,190,1910);c.setLineDash([30,23]);c.beginPath();c.moveTo(220,45);c.lineTo(220,1980);c.stroke();c.setLineDash([]);c.strokeStyle='#cab26a';c.lineWidth=3;c.beginPath();c.moveTo(68,1960);c.lineTo(195,200);c.stroke();
  c.strokeStyle='#b9bbac';c.lineWidth=2;for(let i=0;i<4;i++){c.beginPath();c.moveTo(95,1530+i*37);c.lineTo(325,1500+i*37);c.stroke();}
  c.font='bold 68px sans-serif';c.fillStyle='#d4d4bb';c.fillText('06',163,270);const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return tex;}
-export function makeAircraft(bomber=false){const g=new T.Group(),m=new T.MeshStandardMaterial({color:bomber?0x424d55:0x8a989e,roughness:.6,metalness:.5});
- const body=new T.Mesh(new T.CylinderGeometry(.14,.28,2.8,10),m);body.rotation.x=Math.PI/2;g.add(body);
+export function makeAircraft(bomber=false){if(bomber)return makeBomber();const g=new T.Group(),m=new T.MeshStandardMaterial({color:bomber?0x424d55:0x8a989e,roughness:.6,metalness:.5});
+ const body=new T.Mesh(new T.CylinderGeometry(.14,.28,2.8,10),m);body.rotation.x=Math.PI/2;g.add(body);const tip=new T.Mesh(new T.ConeGeometry(.16,.7,10),m);tip.rotation.x=-Math.PI/2;tip.position.z=-1.65;g.add(tip);
  const wing=slab([[-.2,-.75],[-1.7,.55],[-1.5,.92],[0,.4],[1.5,.92],[1.7,.55],[.2,-.75]],.06,.06,m);g.add(wing);
  const tail=slab([[-.12,.75],[-.9,1.25],[-.8,1.45],[.8,1.45],[.9,1.25],[.12,.75]],.16,.05,m);g.add(tail);
  box(g,.06,.65,.65,-.32,.36,1.02,m);box(g,.06,.65,.65,.32,.36,1.02,m);box(g,.2,.18,.65,0,.22,-.55,glass);
@@ -38,3 +38,15 @@ export function makeWarship(carrier=true){const g=new T.Group();
  }
  return g;
 }
+
+export function makeBomber(){
+ const g=new T.Group(),mat=new T.MeshStandardMaterial({color:0x626d74,roughness:.6,metalness:.42});
+ const fuselage=new T.Mesh(new T.CylinderGeometry(.22,.34,5.3,12),mat);fuselage.rotation.x=Math.PI/2;g.add(fuselage);
+ const nose=new T.Mesh(new T.ConeGeometry(.22,.9,12),mat);nose.rotation.x=-Math.PI/2;nose.position.z=-3.08;g.add(nose);
+ g.add(slab([[-.28,-1.3],[-3.9,.55],[-3.8,1.2],[-.2,.25],[.2,.25],[3.8,1.2],[3.9,.55],[.28,-1.3]],.06,.09,mat));
+ g.add(slab([[-.18,1.5],[-1.6,2.5],[-1.45,2.8],[1.45,2.8],[1.6,2.5],[.18,1.5]],.2,.07,mat));
+ box(g,.09,1.25,1.1,0,.65,2.05,mat);box(g,.33,.2,.55,0,.24,-2.15,glass);
+ for(const x of [-2.7,-1.35,1.35,2.7]){const engine=new T.Mesh(new T.CylinderGeometry(.17,.2,1.25,10),mat);engine.rotation.x=Math.PI/2;engine.position.set(x,-.25,.45);g.add(engine);const intake=new T.Mesh(new T.CircleGeometry(.16,10),dark);intake.rotation.y=Math.PI;intake.position.set(x,-.25,-.18);g.add(intake);}
+ box(g,.3,.025,1.2,0,-.34,-.1,dark);return g;
+}
+export function makeSubmarine(){const g=new T.Group();const hull=new T.Mesh(new T.CapsuleGeometry(.95,13,5,12),dark);hull.rotation.x=Math.PI/2;hull.position.y=-.65;g.add(hull);box(g,.8,1.2,2.2,0,.25,-1.5,dark);rod(g,.04,1.25,0,1.35,-1.6,dark);return g;}

@@ -1,16 +1,37 @@
-import {TYPES,distance} from './engine.js';
+import {TYPES,distance,fleetOffset} from './engine.js';
 // Presentation only: no scene event can alter simulation or expose hidden contacts.
 export function carrierSceneState(sim,u,visibility){
- const shots=(sim.shots||[]).filter(s=>!s.dead&&!s.targetMissile&&(s.targetId===u.id||s.sourceId===u.id)&&visibility.projectileVisible(sim,s));
- const attackers=(sim.units||[]).filter(a=>!a.dead&&!a.landed&&a.team!==u.team&&(a.target===u.id||a.engageTargetId===u.id)&&visibility.unitVisible(sim,a));
- const contacts=(sim.units||[]).filter(a=>!a.dead&&!a.landed&&a.team!==u.team&&!(sim.allied?.(a.team,u.team))&&['carrier','battleship','fighter','bomber'].includes(a.type)&&visibility.unitVisible(sim,a)&&distance(a,u)<=18).sort((a,b)=>distance(a,u)-distance(b,u)).slice(0,8);
- const hits=(sim.blasts||[]).filter(b=>b.combat&&!b.targetMissile&&b.targetId===u.id&&!b.miss);
- return {climate:Math.abs(u.y)>=58?'arctic':'tropical',moving:!!u.order||!!u.path?.length,damaged:u.hp<(u.maxHp??TYPES.carrier.hp)*.6,shots,attackers,contacts,hits};
+ const supported=a=>['carrier','battleship','fighter','bomber'].includes(a.type)||a.type==='submarine'&&(a.team===u.team||sim.allied?.(a.team,u.team)||a.mode==='launch');
+ const sameFleet=a=>u.fleetId!=null&&a.fleetId===u.fleetId;
+ const engaging=a=>a.target===u.id||a.engageTargetId===u.id;
+ const contacts=(sim.units||[]).filter(a=>a.id!==u.id&&!a.dead&&!a.landed&&supported(a)&&visibility.unitVisible(sim,a)&&distance(a,u)<=30).sort((a,b)=>Number(sameFleet(b))-Number(sameFleet(a))||Number(engaging(b))-Number(engaging(a))||distance(a,u)-distance(b,u)).slice(0,14);
+ const ids=new Set([u.id,...contacts.map(a=>a.id)]);
+ const shots=(sim.shots||[]).filter(s=>!s.dead&&!s.targetMissile&&visibility.projectileVisible(sim,s)&&(s.targetId===u.id||s.sourceId===u.id||ids.has(s.sourceId)&&ids.has(s.targetId)));
+ const attackers=(sim.units||[]).filter(a=>!a.dead&&!a.landed&&a.team!==u.team&&engaging(a)&&visibility.unitVisible(sim,a));
+ const hits=(sim.blasts||[]).filter(b=>b.combat&&!b.targetMissile&&ids.has(b.targetId)&&!b.miss);
+ return {climate:Math.abs(u.y)>=58?'arctic':'tropical',moving:!!u.order||!!u.path?.length,damaged:u.hp<(u.maxHp??TYPES[u.type]?.hp??TYPES.carrier.hp)*.6,shots,attackers,contacts,hits,formationAngle:sim.fleets?.find(f=>f.id===u.fleetId)?.formationAngle||0};
+}
+// Preserve bearings and near-fleet spacing; compress only far distances toward the horizon.
+export function navalRelativePose(contact,observer,formationAngle=0){
+ let dx=((contact.x-observer.x+540)%360)-180,dy=contact.y-observer.y;
+ if(observer.fleetId!=null&&contact.fleetId===observer.fleetId&&Number.isFinite(observer.formationSlot)&&Number.isFinite(contact.formationSlot)){
+  const a=fleetOffset(observer.formationSlot,6,formationAngle),b=fleetOffset(contact.formationSlot,6,formationAngle),fx=b.x-a.x,fy=b.y-a.y;
+  if(Math.hypot(dx,dy)<Math.hypot(fx,fy)*.55){dx=fx;dy=fy;}
+ }
+ const heading=observer.heading||0,d=Math.hypot(dx,dy);
+ const radius=d<=3?d*32:96+Math.log1p((d-3)/3)*100,scale=d>0?radius/d:0;
+ return {x:(Math.sin(heading)*dx-Math.cos(heading)*dy)*scale,z:-(Math.cos(heading)*dx+Math.sin(heading)*dy)*scale,yaw:(contact.heading??heading)-heading};
+}
+export function navalProjectileProgress(shot,visualAge){
+ if([shot.travelled,shot.x,shot.y,shot.tx,shot.ty].every(Number.isFinite)){
+  const remaining=distance(shot,{x:shot.tx,y:shot.ty});return Math.min(1,shot.travelled/Math.max(.001,shot.travelled+remaining));
+ }
+ return Math.min(1,visualAge*.5);
 }
 export class CarrierScene{
  constructor(){this.node=null;this.view=null;this.loading=false;this.failed=false;}
  draw(sim,u,visibility,now,reduced){
-  const host=document.getElementById('carrier-scene-host');if(!host||!u||u.type!=='carrier')return;
+  const host=document.getElementById('carrier-scene-host');if(!host||!u||TYPES[u.type]?.domain!=='sea')return;
   if(!this.node){this.node=document.createElement('figure');this.node.className='carrier-scene';}
   if(this.node.parentNode!==host)host.replaceChildren(this.node);
   if(!this.node.getClientRects().length||document.hidden)return;
