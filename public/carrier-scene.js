@@ -1,7 +1,7 @@
 import {TYPES,distance,fleetOffset} from './engine.js';
 // Presentation only: no scene event can alter simulation or expose hidden contacts.
 export function carrierSceneState(sim,u,visibility){
- const supported=a=>['carrier','battleship','fighter','bomber'].includes(a.type)||a.type==='submarine'&&(a.team===u.team||sim.allied?.(a.team,u.team)||a.mode==='launch');
+ const supported=a=>['carrier','battleship','fighter','bomber','silo','airbase','radar'].includes(a.type)||a.type==='submarine'&&(a.team===u.team||sim.allied?.(a.team,u.team)||a.mode==='launch');
  const sameFleet=a=>u.fleetId!=null&&a.fleetId===u.fleetId;
  const engaging=a=>a.target===u.id||a.engageTargetId===u.id;
  const contacts=(sim.units||[]).filter(a=>a.id!==u.id&&!a.dead&&!a.landed&&supported(a)&&visibility.unitVisible(sim,a)&&distance(a,u)<=30).sort((a,b)=>Number(sameFleet(b))-Number(sameFleet(a))||Number(engaging(b))-Number(engaging(a))||distance(a,u)-distance(b,u)).slice(0,14);
@@ -9,7 +9,7 @@ export function carrierSceneState(sim,u,visibility){
  const shots=(sim.shots||[]).filter(s=>!s.dead&&!s.targetMissile&&visibility.projectileVisible(sim,s)&&(s.targetId===u.id||s.sourceId===u.id||ids.has(s.sourceId)&&ids.has(s.targetId)));
  const attackers=(sim.units||[]).filter(a=>!a.dead&&!a.landed&&a.team!==u.team&&engaging(a)&&visibility.unitVisible(sim,a));
  const hits=(sim.blasts||[]).filter(b=>b.combat&&!b.targetMissile&&ids.has(b.targetId)&&!b.miss);
- return {climate:Math.abs(u.y)>=58?'arctic':'tropical',moving:!!u.order||!!u.path?.length,damaged:u.hp<(u.maxHp??TYPES[u.type]?.hp??TYPES.carrier.hp)*.6,shots,attackers,contacts,hits,formationAngle:sim.fleets?.find(f=>f.id===u.fleetId)?.formationAngle||0};
+ return {climate:Math.abs(u.y)>=58?'arctic':'tropical',moving:TYPES[u.type]?.domain==='air'?!u.landed&&!u.dead:!!u.order||!!u.path?.length,damaged:u.hp<(u.maxHp??TYPES[u.type]?.hp??TYPES.carrier.hp)*.6,shots,attackers,contacts,hits,formationAngle:sim.fleets?.find(f=>f.id===u.fleetId)?.formationAngle||0};
 }
 // Preserve bearings and near-fleet spacing; compress only far distances toward the horizon.
 export function navalRelativePose(contact,observer,formationAngle=0){
@@ -28,16 +28,21 @@ export function navalProjectileProgress(shot,visualAge){
  }
  return Math.min(1,visualAge*.5);
 }
+export function inspectorAltitude(unit){return unit.landed?1:unit.type==='fighter'?52:unit.type==='bomber'?72:0;}
+export function aircraftBank(previous,heading,dt){if(!(dt>0))return 0;return Math.max(-.65,Math.min(.65,Math.atan2(Math.sin(heading-previous),Math.cos(heading-previous))/dt*.65));}
+export function aircraftWeaponOffset(kind,id){
+ const drop=['bomb','depthcharge'].includes(kind);return {x:drop||kind==='gun'?0:id%2?1.3:-1.3,y:-.3,z:drop?0:kind==='gun'?-2.4:-.8};
+}
 export class CarrierScene{
  constructor(){this.node=null;this.view=null;this.loading=false;this.failed=false;}
  draw(sim,u,visibility,now,reduced){
-  const host=document.getElementById('carrier-scene-host');if(!host||!u||TYPES[u.type]?.domain!=='sea')return;
+  const host=document.getElementById('carrier-scene-host');if(!host||!u||!['sea','air'].includes(TYPES[u.type]?.domain))return;
   if(!this.node){this.node=document.createElement('figure');this.node.className='carrier-scene';}
   if(this.node.parentNode!==host)host.replaceChildren(this.node);
   if(!this.node.getClientRects().length||document.hidden)return;
   if(!this.view&&!this.loading&&!this.failed){
    this.loading=true;
-   import('./carrier-3d.js').then(({NavalInspector})=>{this.view=new NavalInspector(this.node);}).catch(error=>{this.failed=true;this.node.textContent='3D view unavailable on this device.';console.warn('Naval inspector:',error.message);}).finally(()=>{this.loading=false;});
+   import('./carrier-3d.js').then(({NavalInspector})=>{this.view=new NavalInspector(this.node,{land:visibility.land,initialType:u.type});}).catch(error=>{this.failed=true;this.node.textContent='3D view unavailable on this device.';console.warn('Naval inspector:',error.message);}).finally(()=>{this.loading=false;});
   }
   this.view?.draw(carrierSceneState(sim,u,visibility),u,sim,now,reduced);
  }

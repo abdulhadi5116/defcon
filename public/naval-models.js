@@ -50,3 +50,11 @@ export function makeBomber(){
  box(g,.3,.025,1.2,0,-.34,-.1,dark);return g;
 }
 export function makeSubmarine(){const g=new T.Group();const hull=new T.Mesh(new T.CapsuleGeometry(.95,13,5,12),dark);hull.rotation.x=Math.PI/2;hull.position.y=-.65;g.add(hull);box(g,.8,1.2,2.2,0,.25,-1.5,dark);rod(g,.04,1.25,0,1.35,-1.6,dark);return g;}
+
+export function makeInstallation(type){
+ const g=new T.Group(),concrete=new T.MeshStandardMaterial({color:0x717572,roughness:1});
+ if(type==='airbase'){box(g,4,.15,18,0,.12,0,dark);for(let i=0;i<7;i++)box(g,.1,.02,.7,0,.21,-7+i*2,steel);for(const x of [-4,4])box(g,2.7,1.2,3,x,.7,3,concrete);box(g,1,2,1,-3,1,-3);}
+ else if(type==='silo'){box(g,4,.25,4,0,.15,0,concrete);for(const x of [-1,1])for(const z of [-1,1]){const lid=new T.Mesh(new T.CylinderGeometry(.7,.7,.13,14),steel);lid.position.set(x,.4,z);g.add(lid);}box(g,1.5,.8,1,3,.5,0);}
+ else{rod(g,.13,3.5,0,1.75,0);const dish=new T.Mesh(new T.SphereGeometry(1.5,16,8,0,Math.PI*2,0,Math.PI/2),steel);dish.rotation.x=Math.PI*.65;dish.position.y=3;g.add(dish);box(g,2,.8,2,2,.5,0);}
+ return g;
+}
