@@ -47,3 +47,13 @@ test('damage condition uses selected ship type HP',()=>{
 test('missile progress follows simulation distance instead of replaying launches',()=>{
  const shot={travelled:2,x:2,y:0,tx:10,ty:0};assert.equal(navalProjectileProgress(shot,20),.2);assert.equal(navalProjectileProgress({...shot,travelled:8,x:8},.1),.8);
 });
+
+test('destroyed subjects disappear and stop emitting damage smoke or wakes while background contacts remain',()=>{
+ for(const type of ['carrier','battleship','submarine','fighter','bomber']){
+  const u={...carrier,type,x:0,y:0,dead:true,hp:0,path:[{x:1,y:0}]};
+  const contact={id:2,type:'fighter',team:0,x:1,y:0,detected:true};
+  const state=carrierSceneState({units:[u,contact]},u,view);
+  assert.equal(state.destroyed,true);assert.equal(state.damaged,false);assert.equal(state.moving,false);assert.deepEqual(state.contacts,[contact]);
+  assert.equal(carrierSceneState({}, {...u,dead:false},view).destroyed,false);
+ }
+});

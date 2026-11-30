@@ -83,6 +83,7 @@ this.contacts=new Map();this.contactTemplates=new Map();this.seenHits=new Set();
  draw(state,u,sim,now,reduced){
   if(this.contextLost||now-this.last<1000/30)return;const dt=this.last?Math.min((now-this.last)/1000,.1):0;this.last=now;const t=reduced?0:now/1000;
   if(this.unit!==u.id){this.unit=u.id;this.lastHeading=u.heading||0;this.bank=0;this.setHero(u.type||'carrier');this.modelReady=this.ensureModel(u.type||'carrier');this.seenHits=new Set(state.hits.map(h=>h.id));this.effects=[];this.shots.clear();for(const item of this.contacts.values())this.scene.remove(item.mesh);this.contacts.clear();}
+  this.ship.visible=!state.destroyed;
   this.cold+=(Number(state.climate==='arctic')-this.cold)*Math.min(1,dt*1.6);this.sky.material.uniforms.cold.value=this.cold;this.sky.material.uniforms.time.value=t;this.water.material.uniforms.cold.value=this.cold;this.water.material.uniforms.time.value=t;this.water.material.uniforms.travel.value=state.moving?(t*3)%35:0;this.water.material.uniforms.moving.value=Number(state.moving&&!['fighter','bomber'].includes(u.type)&&(u.type!=='submarine'||u.mode==='launch'));
   this.snow.visible=this.cold>.4;if(this.snow.visible){for(let i=0;i<90;i++)this.snowPositions.set([((i*7.71+t*.8)%55)-27,22-((i*3.27+t*2)%24),((i*13.47+t*.2)%90)-55],i*3);this.snow.geometry.attributes.position.needsUpdate=true;}
   this.sun.intensity=3.2-this.cold*1.5;this.sun.color.setHex(this.cold>.5?0xd7e5ef:0xffe1ac);
