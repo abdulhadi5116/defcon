@@ -120,7 +120,7 @@ $('inspector').onclick=e=>{if(e.target.closest('[data-return-home]')){const u=se
 function renderContacts(){const units=sim.started?sim.units.filter(u=>live(u)&&u.team===sim.playerTeam):[],signature=units.map(u=>`${u.id}:${u.hp}:${u.mode}:${Math.ceil(u.stateTimer)}:${!!u.order}:${u.fighters}:${u.bombers}`).join(',')+selectedId;if(signature===contactSignature)return;contactSignature=signature;renderHTML($('contacts'),units.map(u=>`<button class="contact ${selectedId===u.id?'active':''}" data-contact="${u.id}"><span class="unit-symbol">${unitImage(u)}</span><span>${TYPES[u.type].name}<small>${u.fleetId?'FLEET '+u.fleetId:u.id} / ${['carrier','airbase'].includes(u.type)?`${u.fighters}F · ${u.bombers}B`:u.stateTimer>0?'PREPARING':u.returning?'RETURNING':u.mode.toUpperCase()}</small></span></button>`).join(''));$('contact-count').textContent=units.length;}
 $('contacts').onclick=e=>{const b=e.target.closest('[data-contact]');if(!b)return;const u=sim.units.find(u=>u.id===+b.dataset.contact);selectUnit(u);openPanel('info');renderer.focus(u.x,u.y,Math.max(renderer.zoom,2.3));};
 function renderPopulation(){
- const panel=$('population-impact'),lab=sim.mode==='lab'&&sim.labTypes.includes('population');
+ const panel=$('population-impact'),lab=sim.mode==='lab';
  const cities=sim.cities.filter(c=>renderer.selectedCity?c.name===renderer.selectedCity:lab||c.pop<(c.initial??c.pop));
  panel.hidden=!!renderer.selectedCity||!cities.length;
  if(!panel.hidden)renderHTML(panel,`<div class="section-heading"><h2>POPULATION REMAINING</h2></div>${cities.map(c=>`<button class="city-impact" data-city="${esc(c.name)}"><span>${esc(c.name)}<strong>${renderer.populationCount(c)}</strong></span></button>`).join('')}`);
