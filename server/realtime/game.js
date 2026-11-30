@@ -20,13 +20,14 @@ export class ServerGame {
   if(!this.sim.running||this.sim.ended){this.wallAt=now;return;}
   const amount=Math.max(0,now-this.wallAt)/1000*this.speed;
   const start=performance.now();
-  let done=0;
-  while(done+1e-8<amount&&this.sim.running&&!this.sim.ended){
+  // Cloudflare freezes performance.now() between I/O: elapsed-time checks alone cannot bound catch-up.
+  let done=0,steps=0;
+  while(done+1e-8<amount&&steps<32&&this.sim.running&&!this.sim.ended){
    const phaseEndsAt=this.sim.mode==='war'?this.sim.phaseEndsAt:null;
    const phaseBoundary=phaseEndsAt>this.sim.time?phaseEndsAt-this.sim.time:Infinity;
    const dt=Math.min(this.stepLimit(),phaseBoundary,amount-done);
    this.sim.tick(dt);
-   done+=dt;
+   steps++;done+=dt;
    if(performance.now()-start>budget)break;
   }
   this.wallAt+=done/this.speed*1000;

@@ -18,7 +18,7 @@ test('high speed advances the same clock and naval distance with fewer ticks',()
   game.command({method:'speed',args:[speed]});
   const tick=sim.tick.bind(sim);let steps=0;
   sim.tick=dt=>{steps++;tick(dt);};
-  game.advance(20000/speed,10000);
+  while(game.wallAt+1e-6<20000/speed)game.advance(20000/speed,10000);
   assert.equal(sim.time,20);
   assert.ok(Math.abs(ship.x-2)<1e-8);
   results.push(steps);
