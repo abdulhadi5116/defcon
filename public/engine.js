@@ -59,7 +59,7 @@ export const MODES={
  fighter:[{id:'combat',name:'Air patrol',prepare:15},{id:'antisub',name:'Anti-submarine',prepare:15}],
  submarine:[{id:'passive',name:'Passive sonar',prepare:15},{id:'active',name:'Active sonar',prepare:20},{id:'launch',name:'Nuclear Launch',prepare:120}],
  silo:[{id:'defense',name:'Air defense',prepare:25},{id:'launch',name:'ICBM launch',prepare:120}],
- bomber:[{id:'naval',name:'Bomb payload',prepare:15},{id:'nuclear',name:'Nuclear payload',prepare:60}]
+ bomber:[{id:'naval',name:'Bomb payload',prepare:15},{id:'nuclear',name:'Nuclear payload',prepare:30}]
 };
 export const INITIAL_STOCK={battleship:12,carrier:12,submarine:12,silo:6,airbase:4,radar:7};
 export const PHASE_DURATIONS={5:120,4:480,3:1200,2:900};

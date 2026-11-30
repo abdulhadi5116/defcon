@@ -1,4 +1,4 @@
-import {ARUNIKA_COUNCIL,TYPES,wrapLongitude,longitudeDelta,blastAppearance,selectionRanges,missileArc,missilePosition,distance,TRAIL_SECONDS,contactOpacity,DESTROYED_MARK_SECONDS,FLEET_RADIUS,NUCLEAR} from './engine.js';
+import {ARUNIKA_COUNCIL,TYPES,wrapLongitude,longitudeDelta,blastAppearance,selectionRanges,missileArc,missilePosition,distance,TRAIL_SECONDS,contactOpacity,DESTROYED_MARK_SECONDS,FLEET_RADIUS,fleetOffset,NUCLEAR} from './engine.js';
 import {territoryMap} from './territories.js';
 import {precisionForZoom,gridZones,mgrsAxisLabels} from './grid.js';
 export function populationLight(pop){pop=Math.max(0,pop);return {radius:14*Math.sqrt(pop)+10*Math.sqrt(Math.min(pop,1)),alpha:.65*(1-Math.exp(-pop/6))};}
@@ -283,13 +283,18 @@ export class Renderer {
   this.unitOffsets=new Map();const groups=new Map();for(const u of sim.units)if(u.fleetId&&!u.dead&&!u.landed&&this.unitVisible(sim,u)){if(!groups.has(u.fleetId))groups.set(u.fleetId,[]);groups.get(u.fleetId).push(u);}
   const gap=this.iconSize()+4;
   for(const members of groups.values()){
-   // Measure actual projected hull separation: compact passages can overlap even at maximum zoom.
-   const clusters=members.map(u=>[u]);
-   for(let pass=1;pass<members.length;pass++){
-    let pair=null;for(let i=0;i<clusters.length&&!pair;i++)for(let j=i+1;j<clusters.length;j++)if(clusters[i].some(a=>clusters[j].some(b=>distance(this.unitDisplayPoint(a),this.unitDisplayPoint(b))*this.scale<gap-1e-6))){pair=[i,j];break;}if(!pair)break;
-    const [i,j]=pair,cluster=clusters[i];cluster.push(...clusters.splice(j,1)[0]);cluster.sort((a,b)=>(a.formationSlot??a.id)-(b.formationSlot??b.id));const reference=cluster[0],cx=reference.x+cluster.reduce((n,u)=>n+longitudeDelta(reference.x,u.x),0)/cluster.length,cy=cluster.reduce((n,u)=>n+u.y,0)/cluster.length,outer=cluster,radius=gap/(2*Math.sin(Math.PI/Math.max(2,outer.length)));
-    outer.forEach((u,index)=>{const angle=-Math.PI/2+index*Math.PI*2/outer.length,dx=longitudeDelta(cx,u.x)*this.scale,dy=-(u.y-cy)*this.scale;this.unitOffsets.set(u.id,{x:Math.cos(angle)*radius-dx,y:Math.sin(angle)*radius-dy});});
+   // Expand the whole formation uniformly: zoom must never regroup or reorder hulls.
+   const reference=this.networkPositions?.get(members[0].id)||members[0],points=members.map(u=>this.networkPositions?.get(u.id)||u);
+   const cx=reference.x+points.reduce((n,p)=>n+longitudeDelta(reference.x,p.x),0)/points.length,cy=points.reduce((n,p)=>n+p.y,0)/points.length;
+   let vectors=points.map(p=>({x:longitudeDelta(cx,p.x)*this.scale,y:-(p.y-cy)*this.scale})),minimum=Infinity;
+   for(let i=0;i<vectors.length;i++)for(let j=i+1;j<vectors.length;j++)minimum=Math.min(minimum,Math.hypot(vectors[i].x-vectors[j].x,vectors[i].y-vectors[j].y));
+   if(minimum<1e-6){
+    const angle=sim.fleets?.find(f=>f.id===members[0].fleetId)?.formationAngle||0;
+    vectors=members.map((u,i)=>{const p=fleetOffset(u.formationSlot??i,6,angle);return {x:p.x*this.scale,y:-p.y*this.scale};});minimum=Infinity;
+    for(let i=0;i<vectors.length;i++)for(let j=i+1;j<vectors.length;j++)minimum=Math.min(minimum,Math.hypot(vectors[i].x-vectors[j].x,vectors[i].y-vectors[j].y));
    }
+   const expand=Math.max(1,gap/Math.max(1e-9,minimum));
+   members.forEach((u,i)=>this.unitOffsets.set(u.id,{x:vectors[i].x*expand-longitudeDelta(cx,points[i].x)*this.scale,y:vectors[i].y*expand+(points[i].y-cy)*this.scale}));
   }
   this.unitDisplayHistory??=new Map();for(const members of groups.values())for(const u of members)this.unitDisplayHistory.set(u.id,{...this.unitDisplayPoint(u)});
  }

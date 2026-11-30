@@ -57,3 +57,4 @@ test('destroyed subjects disappear and stop emitting damage smoke or wakes while
   assert.equal(carrierSceneState({}, {...u,dead:false},view).destroyed,false);
  }
 });
+test('nuclear impacts reach the inspector only for the selected subject or visible contacts',()=>{const u={...carrier,x:0,y:0,dead:true};const sim={time:12,units:[],blasts:[{nuclear:true,x:0,y:0,age:2,impacts:[{unitId:u.id},{unitId:99}]}]};const hits=carrierSceneState(sim,u,view).hits;assert.equal(hits.length,1);assert.equal(hits[0].kind,'nuclear');assert.equal(hits[0].targetId,u.id);sim.time+=.25;sim.blasts[0].age+=.25;assert.equal(carrierSceneState(sim,u,view).hits[0].id,hits[0].id);});

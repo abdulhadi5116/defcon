@@ -8,7 +8,8 @@ export function carrierSceneState(sim,u,visibility){
  const ids=new Set([u.id,...contacts.map(a=>a.id)]);
  const shots=(sim.shots||[]).filter(s=>!s.dead&&!s.targetMissile&&visibility.projectileVisible(sim,s)&&(s.targetId===u.id||s.sourceId===u.id||ids.has(s.sourceId)&&ids.has(s.targetId)));
  const attackers=(sim.units||[]).filter(a=>!a.dead&&!a.landed&&a.team!==u.team&&engaging(a)&&visibility.unitVisible(sim,a));
- const hits=(sim.blasts||[]).filter(b=>b.combat&&!b.targetMissile&&ids.has(b.targetId)&&!b.miss);
+ const nuclearHits=(sim.blasts||[]).filter(b=>b.nuclear).flatMap(b=>(b.impacts||[]).filter(hit=>ids.has(hit.unitId)).map(hit=>({id:-(Math.round((sim.time-b.age)*4)*100000+hit.unitId+1),targetId:hit.unitId,kind:'nuclear'})));
+ const hits=[...nuclearHits,...(sim.blasts||[]).filter(b=>b.combat&&!b.targetMissile&&ids.has(b.targetId)&&!b.miss)];
  return {destroyed:!!u.dead,climate:Math.abs(u.y)>=58?'arctic':'tropical',moving:!u.dead&&(TYPES[u.type]?.domain==='air'?!u.landed:!!u.order||!!u.path?.length),damaged:!u.dead&&u.hp<(u.maxHp??TYPES[u.type]?.hp??TYPES.carrier.hp)*.6,shots,attackers,contacts,hits,formationAngle:sim.fleets?.find(f=>f.id===u.fleetId)?.formationAngle||0};
 }
 // Preserve bearings and near-fleet spacing; compress only far distances toward the horizon.

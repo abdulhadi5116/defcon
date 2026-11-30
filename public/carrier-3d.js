@@ -64,9 +64,9 @@ this.contacts=new Map();this.contactTemplates=new Map();this.seenHits=new Set();
  }
  ensureModel(type){
   if(!['carrier','fighter','bomber'].includes(type))return Promise.resolve();if(this.modelPromises.has(type))return this.modelPromises.get(type);
-  const promise=new T.GLTFLoader().loadAsync(`./assets/units/3d/${type}.glb`).then(gltf=>{
+  const promise=new T.GLTFLoader().loadAsync(`./assets/units/3d/${type==='bomber'?'bomber-b2':type}.glb`).then(gltf=>{
    const model=gltf.scene,air=type!=='carrier';model.rotation.y=air?Math.PI:Math.PI/2;model.updateMatrixWorld(true);
-   const bounds=new T.Box3().setFromObject(model),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3()),scale=(type==='fighter'?5.2:type==='bomber'?9.5:32)/size.z;
+   const bounds=new T.Box3().setFromObject(model),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3()),scale=(type==='fighter'?5.2:type==='bomber'?14:32)/(type==='bomber'?size.x:size.z);
    model.scale.multiplyScalar(scale);model.position.set(-center.x*scale,air?-center.y*scale:-bounds.min.y*scale-1.5,-center.z*scale);
    model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}if(air&&/wheel|gear/i.test(o.name))o.visible=false;});
    const template=new T.Group();template.add(model);
@@ -82,7 +82,7 @@ this.contacts=new Map();this.contactTemplates=new Map();this.seenHits=new Set();
  }
  draw(state,u,sim,now,reduced){
   if(this.contextLost||now-this.last<1000/30)return;const dt=this.last?Math.min((now-this.last)/1000,.1):0;this.last=now;const t=reduced?0:now/1000;
-  if(this.unit!==u.id){this.unit=u.id;this.lastHeading=u.heading||0;this.bank=0;this.setHero(u.type||'carrier');this.modelReady=this.ensureModel(u.type||'carrier');this.seenHits=new Set(state.hits.map(h=>h.id));this.effects=[];this.shots.clear();for(const item of this.contacts.values())this.scene.remove(item.mesh);this.contacts.clear();}
+  if(this.unit!==u.id){this.unit=u.id;this.lastHeading=u.heading||0;this.bank=0;this.setHero(u.type||'carrier');this.modelReady=this.ensureModel(u.type||'carrier');this.seenHits=new Set(state.hits.filter(h=>h.kind!=='nuclear').map(h=>h.id));this.effects=[];this.shots.clear();for(const item of this.contacts.values())this.scene.remove(item.mesh);this.contacts.clear();}
   this.ship.visible=!state.destroyed;
   this.cold+=(Number(state.climate==='arctic')-this.cold)*Math.min(1,dt*1.6);this.sky.material.uniforms.cold.value=this.cold;this.sky.material.uniforms.time.value=t;this.water.material.uniforms.cold.value=this.cold;this.water.material.uniforms.time.value=t;this.water.material.uniforms.travel.value=state.moving?(t*3)%35:0;this.water.material.uniforms.moving.value=Number(state.moving&&!['fighter','bomber'].includes(u.type)&&(u.type!=='submarine'||u.mode==='launch'));
   this.snow.visible=this.cold>.4;if(this.snow.visible){for(let i=0;i<90;i++)this.snowPositions.set([((i*7.71+t*.8)%55)-27,22-((i*3.27+t*2)%24),((i*13.47+t*.2)%90)-55],i*3);this.snow.geometry.attributes.position.needsUpdate=true;}
@@ -112,7 +112,7 @@ this.contacts=new Map();this.contactTemplates=new Map();this.seenHits=new Set();
   }
   for(const hit of state.hits)if(!this.seenHits.has(hit.id)){
    const target=hit.targetId===u.id?this.ship:this.contacts.get(hit.targetId)?.mesh;
-   if(target)this.effects.push({id:hit.id,born:now,kind:hit.kind,x:target.position.x+(hit.id%5-2)*.55,y:target.position.y+(['fighter','bomber'].includes(hit.targetId===u.id?u.type:this.contacts.get(hit.targetId)?.type)?0:2.5),z:target.position.z+hit.id%3*.6});
+   if(target)this.effects.push({id:hit.id,born:now,kind:hit.kind,x:target.position.x+(hit.kind==='nuclear'?0:(hit.id%5-2)*.55),y:target.position.y+(['fighter','bomber'].includes(hit.targetId===u.id?u.type:this.contacts.get(hit.targetId)?.type)?0:2.5),z:target.position.z+(hit.kind==='nuclear'?0:hit.id%3*.6)});
   }
   this.seenHits=new Set(state.hits.map(h=>h.id));this.effects=this.effects.filter(e=>now-e.born<3200).slice(-10);
   this.renderCombat(state,u,now,t,reduced);
@@ -139,6 +139,14 @@ this.contacts=new Map();this.contactTemplates=new Map();this.seenHits=new Set();
   }
   const live=new Set(state.shots.map(s=>s.id));for(const id of this.shots.keys())if(!live.has(id))this.shots.delete(id);
   for(const e of this.effects){const age=(now-e.born)/1000;if(!reduced){
+    if(e.kind==='nuclear'){
+     const radius=2+age*22,fade=Math.max(0,1-age/3.2);
+     for(let i=0;i<80;i++){const a=i*Math.PI*2/80;addParticle(e.x+Math.cos(a)*radius,e.y+.3,e.z+Math.sin(a)*radius,fade*2,fade*1.3,fade*.5);}
+     for(let i=0;i<10&&fireballs<48;i++){const a=i*2.4,r=(4+age*12)*Math.max(0,1-age/1.5);if(r<=0)continue;this.matrix.position.set(e.x+Math.cos(a)*age*3,e.y+age*9,e.z+Math.sin(a)*age*3);this.matrix.quaternion.identity();this.matrix.scale.setScalar(r);this.matrix.updateMatrix();this.fire.setMatrixAt(fireballs,this.matrix.matrix);this.color.setRGB(4,Math.max(.2,3-age*2),Math.max(.02,1-age));this.fire.setColorAt(fireballs++,this.color);}
+     for(let i=0;i<50;i++){const a=i*2.399,r=age*(4+i%6);addParticle(e.x+Math.cos(a)*r,e.y+age*14+(i%5)*.8,e.z+Math.sin(a)*r,.22*fade,.2*fade,.18*fade,true);}
+     const intensity=1800*Math.exp(-age*5);if(intensity>flash){flash=intensity;this.flash.position.set(e.x,e.y+3,e.z);}continue;
+    }
+
     if(age<.65)for(let i=0;i<6&&fireballs<48;i++){const a=i*2.4,r=(.4+age*2)*(1-age/.9);this.matrix.position.set(e.x+Math.cos(a)*age*1.7,(e.y??3)+age*2+Math.sin(a)*age,e.z+Math.sin(a)*age*1.5);this.matrix.quaternion.identity();this.matrix.scale.setScalar(r);this.matrix.updateMatrix();this.fire.setMatrixAt(fireballs,this.matrix.matrix);this.color.setRGB(2.2,Math.max(.15,1.2-age*1.7),.04);this.fire.setColorAt(fireballs++,this.color);}
 for(let i=0;i<42;i++){const speed=1+(i%7)*.65,angle=i*2.399,decay=Math.max(0,1-age/1.6),x=e.x+Math.cos(angle)*speed*age,y=(e.y??3)+Math.sin(i*4)*speed*age+3*age-2.3*age*age,z=e.z+Math.sin(angle)*speed*age;if(decay>0)addParticle(x,y,z,decay,decay*(age<.22?.88:.3),decay*.04);}
     for(let i=0;i<18;i++){const k=age+i*.035;addParticle(e.x+Math.sin(i*7)*k*.9+k*.4,(e.y??3)+k*(1.4+i%4*.3),e.z+Math.cos(i*3)*k*.7,.16,.155,.15,true);}const intensity=80*Math.exp(-age*8);if(intensity>flash){flash=intensity;this.flash.position.set(e.x,(e.y??3)+1,e.z);}}}

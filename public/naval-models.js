@@ -40,14 +40,12 @@ export function makeWarship(carrier=true){const g=new T.Group();
 }
 
 export function makeBomber(){
- const g=new T.Group(),mat=new T.MeshStandardMaterial({color:0x626d74,roughness:.6,metalness:.42});
- const fuselage=new T.Mesh(new T.CylinderGeometry(.22,.34,5.3,12),mat);fuselage.rotation.x=Math.PI/2;g.add(fuselage);
- const nose=new T.Mesh(new T.ConeGeometry(.22,.9,12),mat);nose.rotation.x=-Math.PI/2;nose.position.z=-3.08;g.add(nose);
- g.add(slab([[-.28,-1.3],[-3.9,.55],[-3.8,1.2],[-.2,.25],[.2,.25],[3.8,1.2],[3.9,.55],[.28,-1.3]],.06,.09,mat));
- g.add(slab([[-.18,1.5],[-1.6,2.5],[-1.45,2.8],[1.45,2.8],[1.6,2.5],[.18,1.5]],.2,.07,mat));
- box(g,.09,1.25,1.1,0,.65,2.05,mat);box(g,.33,.2,.55,0,.24,-2.15,glass);
- for(const x of [-2.7,-1.35,1.35,2.7]){const engine=new T.Mesh(new T.CylinderGeometry(.17,.2,1.25,10),mat);engine.rotation.x=Math.PI/2;engine.position.set(x,-.25,.45);g.add(engine);const intake=new T.Mesh(new T.CircleGeometry(.16,10),dark);intake.rotation.y=Math.PI;intake.position.set(x,-.25,-.18);g.add(intake);}
- box(g,.3,.025,1.2,0,-.34,-.1,dark);return g;
+ const g=new T.Group(),mat=new T.MeshStandardMaterial({color:0x333b42,roughness:.7,metalness:.3});
+ // B-2 style flying wing, with a serrated trailing edge and no vertical tail.
+ g.add(slab([[0,-3],[-7,1.8],[-4.5,1.3],[-3.6,2.3],[-2.7,1.7],[-1.8,2.5],[0,1.8],[1.8,2.5],[2.7,1.7],[3.6,2.3],[4.5,1.3],[7,1.8]],0,.18,mat));
+ box(g,.9,.25,1.1,0,.2,-1.5,glass);
+ for(const x of [-1.1,1.1]){box(g,.7,.3,1.8,x,.22,-.3,mat);box(g,.6,.06,.25,x,.4,-1,dark);}
+ box(g,.8,.03,1.4,0,-.12,0,dark);return g;
 }
 export function makeSubmarine(){const g=new T.Group();const hull=new T.Mesh(new T.CapsuleGeometry(.95,13,5,12),dark);hull.rotation.x=Math.PI/2;hull.position.y=-.65;g.add(hull);box(g,.8,1.2,2.2,0,.25,-1.5,dark);rod(g,.04,1.25,0,1.35,-1.6,dark);return g;}
 
